@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carnet du druide</title>
+<meta name="description" content="Guide Druide Restauration pour WoW Forever : soins, deux spés, pré-BiS avec fiche perso, talents.">
+<meta name="theme-color" content="#0F1D19">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Druide">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0F1D19; --cloud:#18302A; --cloud2:#2A4A40; --deep:#0A1512;
+  --mist:#EEF3E8; --mist2:#B5C6B6; --rain:#8FB89E; --volt:#9BDB6B; --volt2:#D6F5BC; --ink:#0B1A0C; --moon:#CDB8FF;
+  --q2:#1eff00; --q3:#3d9bff; --q4:#b75cff;
+  --r-sm:6px; --r-md:12px;
+  --disp:"Bitter", Georgia, serif;
+  --body:"Atkinson Hyperlegible", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--mist);font-family:var(--body);font-size:16px;line-height:1.5;
+  background-image:radial-gradient(110% 55% at 100% 0%, #24473B 0%, transparent 62%),radial-gradient(80% 40% at 0% 100%, #1E2A45 0%, transparent 70%);background-attachment:fixed;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--volt2);outline-offset:2px;border-radius:4px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+/* en-tête : l'éclair */
+header{position:relative;padding:22px 0 10px;overflow:hidden}
+.bolt{position:absolute;right:70px;top:-14px;width:96px;height:140px;opacity:.26;pointer-events:none;transform-origin:50% 8%;animation:sway 3.2s ease-in-out .3s 1 both}
+@keyframes sway{0%{transform:rotate(-14deg) translateY(-18px);opacity:0}35%{transform:rotate(9deg);opacity:.32}65%{transform:rotate(-5deg)}100%{transform:rotate(0);opacity:.26}}
+.ttl{font-family:var(--disp);font-weight:800;font-size:33px;line-height:1.02;margin:0;color:var(--mist);position:relative}
+.ttl small{display:block;font-size:16px;font-weight:600;color:var(--volt);margin-top:6px;line-height:1.25}
+.sub{color:var(--mist2);font-size:14px;margin:8px 0 0;max-width:46ch;position:relative}
+
+/* barre du bas */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#0B1714;border-top:1px solid #24423A;
+  display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;max-width:240px;background:none;border:0;padding:9px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  color:var(--rain);font-size:13px;cursor:pointer}
+nav.tabs svg{width:26px;height:26px}
+nav.tabs button[aria-selected="true"]{color:var(--volt2)}
+nav.tabs button[aria-selected="true"] svg{filter:drop-shadow(0 0 6px rgba(155,219,107,.55))}
+
+.view{display:none}.view.on{display:block}
+h2{font-family:var(--disp);font-weight:700;font-size:24px;line-height:1.15;margin:18px 0 10px}
+h3{font-family:var(--disp);font-weight:700;font-size:18.5px;line-height:1.2;margin:0}
+p{margin:0 0 10px}
+.mut{color:var(--mist2)}
+.small{font-size:14px}
+
+/* volets du guide */
+details.leaf{background:var(--cloud);border-radius:var(--r-md);margin:0 0 10px;border-left:4px solid var(--cloud2)}
+details.leaf[open]{border-left-color:var(--volt)}
+details.leaf>summary{list-style:none;cursor:pointer;padding:14px 14px 12px;display:flex;align-items:center;gap:12px}
+details.leaf>summary::-webkit-details-marker{display:none}
+details.leaf>summary img{width:34px;height:34px;border-radius:6px;flex:none;box-shadow:0 0 0 1px #0006}
+details.leaf>summary .st{flex:1;min-width:0}
+details.leaf>summary .st h3{color:var(--volt2)}
+details.leaf>summary .st span{display:block;color:var(--mist2);font-size:14px;line-height:1.3;margin-top:2px}
+details.leaf>summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--rain);border-bottom:2px solid var(--rain);transform:rotate(45deg);margin-right:4px;transition:transform .2s}
+details.leaf[open]>summary::after{transform:rotate(-135deg)}
+.leafbody{padding:0 14px 14px}
+.leafbody ul,.leafbody ol{margin:0 0 10px;padding-left:20px}
+.leafbody li{margin:0 0 6px}
+.leafbody ol.prio{list-style:none;padding:0;counter-reset:p}
+.leafbody ol.prio li{counter-increment:p;position:relative;padding:8px 10px 8px 40px;background:#0000002a;border-radius:var(--r-sm)}
+.leafbody ol.prio li::before{content:counter(p);position:absolute;left:10px;top:7px;width:22px;height:22px;border-radius:50%;background:var(--volt);color:var(--ink);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.note{background:#00000030;border-radius:var(--r-sm);padding:10px 12px;font-size:14px;color:var(--mist2);margin:8px 0 10px}
+.note b{color:var(--mist)}
+.sub3{margin:14px 0 8px}
+
+/* bandeau « à savoir » */
+.news{background:linear-gradient(135deg,#1F3B33,#16282A);border:1px solid #3D6656;border-radius:var(--r-md);padding:14px;margin:6px 0 16px}
+.news h3{color:var(--volt2)}
+.news .row{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px dashed #3D665666}
+.news .row:last-of-type{border-bottom:0}
+.news .what{flex:1}
+.news .tg2{font-size:12px;font-weight:700;color:#1D1536;background:var(--moon);border-radius:4px;padding:1px 7px;white-space:nowrap}
+.news .ok{margin-top:10px;font-size:14px;color:#D5E3D6}
+
+/* liens Wowhead */
+.wh{color:var(--volt2);text-decoration:none;border-bottom:1px solid #d6f5bc55}
+.wh.q2{color:var(--q2)}.wh.q3{color:var(--q3)}.wh.q4{color:var(--q4)}
+.wh:hover{border-bottom-color:currentColor}
+
+/* macro */
+.macro{position:relative;background:#0A1512;border-radius:var(--r-sm);padding:10px 12px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;white-space:pre;overflow-x:auto;margin:6px 0 12px;color:#DCE8DA}
+.copy{position:absolute;right:6px;top:6px;background:var(--cloud2);border:0;border-radius:5px;padding:3px 8px;font-family:var(--body);font-size:12px;cursor:pointer}
+
+/* listes clé : valeur */
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px;margin:0 0 8px}
+.kv dt{color:var(--rain)}
+.kv dd{margin:0}
+.kv dd .alt{display:block;color:var(--mist2);font-size:13px}
+
+/* sorts à apprendre */
+.learn{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid #ffffff10;font-size:15px}
+.learn b{font-family:var(--disp);font-weight:800;color:var(--volt);min-width:30px}
+.learn.done{opacity:.5}
+.learn.done b::after{content:" ✓";font-family:var(--body);font-size:12px}
+.learn.next b{color:var(--volt2);text-shadow:0 0 8px #5bc4ff99}
+
+/* équipement */
+.seg{display:flex;background:#0D1A16;border-radius:999px;padding:4px;margin:14px 0 12px;position:sticky;top:8px;z-index:5;box-shadow:0 6px 16px #0007}
+.seg button{flex:1;border:0;background:none;border-radius:999px;padding:9px 6px;cursor:pointer;color:var(--rain);font-weight:700;white-space:nowrap;font-size:15px}
+.seg button[aria-selected="true"]{background:var(--volt);color:var(--ink)}
+.seg .cnt{font-weight:400;opacity:.85}
+.slot{margin:0 0 16px}
+.slot>h3{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;color:var(--rain)}
+.it{display:flex;gap:12px;align-items:flex-start;background:var(--cloud);border-radius:var(--r-md);padding:10px;margin:0 0 8px;position:relative}
+.it.best{background:linear-gradient(90deg,#24453A, var(--cloud) 60%)}
+.ico{width:44px;height:44px;border-radius:7px;flex:none;border:2px solid #0008;background:#0003}
+.ico.q2{border-color:#1eff0088}.ico.q3{border-color:#3d9bffaa}.ico.q4{border-color:#b75cffaa}
+.it .bd{flex:1;min-width:0}
+.it .nm{font-weight:700;line-height:1.25}
+.it .tag{display:inline-block;font-size:12px;border-radius:4px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.tag.o{background:var(--volt);color:var(--ink)}.tag.o2{background:#33284f;color:var(--moon)}.tag.a{background:#ffffff1a;color:var(--mist2)}.tag.t0{background:#4a3a1f;color:#f1dcae}
+.chip.lv{background:#ffffff14;color:var(--mist2)}.chip.ok{background:#2f6b45;color:#d8f5d0}
+.farm{background:var(--cloud);border-radius:var(--r-md);padding:12px 14px;margin:0 0 12px}
+.farm h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.farm h3 small{font-family:var(--body);font-size:13px;color:var(--volt2);white-space:nowrap}
+.farm .where{font-size:13px;color:var(--mist2);margin:2px 0 8px}
+.fr{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #ffffff12}
+.fr img{width:30px;height:30px;border-radius:5px}
+.fr .nm2{flex:1;min-width:0;font-size:14.5px;line-height:1.25}
+.fr .nm2 span{display:block;font-size:12.5px;color:var(--rain)}
+.fr label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mist2);cursor:pointer}
+.fr input{width:22px;height:22px;accent-color:var(--volt)}
+.fr.done .nm2 a{text-decoration:line-through;opacity:.6}
+.it .src{font-size:14px;color:var(--mist2);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chip{font-size:12.5px;background:#00000033;border-radius:4px;padding:2px 6px;color:var(--mist)}
+.chip.k{color:var(--volt2)}
+.fx{font-size:13px;color:#9fe08a;margin-top:5px}
+.add{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--volt);background:none;color:var(--volt2);font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.add[aria-pressed="true"]{background:var(--volt);color:var(--ink);font-size:18px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.btn{border:1px solid var(--cloud2);background:var(--cloud);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px}
+.btn.prim{background:var(--volt);border-color:var(--volt);color:var(--ink);font-weight:700}
+
+/* la fiche */
+.doll{display:grid;grid-template-columns:1fr minmax(0,1.05fr) 1fr;gap:8px;align-items:start}
+.col{display:flex;flex-direction:column;gap:8px}
+.ds{display:flex;align-items:center;gap:7px;background:var(--cloud);border-radius:var(--r-sm);padding:5px;min-height:50px;cursor:pointer;border:0;text-align:left;width:100%}
+.col.r .ds{flex-direction:row-reverse;text-align:right}
+.ds .ico{width:38px;height:38px}
+.ds .t{font-size:12px;line-height:1.2;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.ds .t em{display:block;font-style:normal;color:var(--rain);font-size:11px}
+.ds.empty .ico{background:repeating-linear-gradient(45deg,#0002 0 4px,#0000 4px 8px);border-style:dashed;border-color:#ffffff22}
+.ds.empty .t{color:var(--mist2)}
+.center{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:4px}
+.gauge{width:100%;max-width:150px}
+.gauge .lbl{font-family:var(--disp);font-weight:800;font-size:30px;fill:var(--mist)}
+.gauge .lb2{font-size:11px;fill:var(--rain)}
+.gnote{font-size:12px;text-align:center;color:var(--mist2);line-height:1.3}
+.weap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.weap .ds{flex-direction:column;text-align:center}
+.statbox{background:var(--cloud);border-radius:var(--r-md);padding:12px 14px;margin:14px 0}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px}
+.sv b{display:block;font-family:var(--disp);font-weight:800;font-size:26px;line-height:1}
+.sv span{font-size:12.5px;color:var(--rain)}
+.sv.hl b{color:var(--volt2)}
+.fxl{margin:10px 0 0;padding-left:18px;font-size:14px}
+.fxl li{margin:0 0 4px}
+
+/* talents : les branches sont des éclairs */
+.tree{background:var(--cloud);border-radius:var(--r-md);padding:12px;margin:0 0 14px}
+.tree h3{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.tree h3 b{font-size:28px;color:var(--volt2)}
+.tg{position:relative;width:min(100%,330px);aspect-ratio:4/7;margin:4px auto 2px}
+.tg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.tg .br{fill:none;stroke:var(--volt);stroke-width:5;stroke-linecap:round}
+.tg .lf{fill:var(--volt);stroke:#0F1D19;stroke-width:1.5}
+.tlist{margin:12px 0 0;border-top:1px solid #ffffff14}
+.tl{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff0d}
+.tl img{width:30px;height:30px;border-radius:6px;flex:none;margin-top:2px}
+.tl b{font-size:15px}
+.tl .tr{font-size:12px;color:var(--ink);background:var(--volt);border-radius:4px;padding:0 5px;margin-left:4px}
+.tl p{margin:2px 0 0;font-size:14px;color:var(--mist2);line-height:1.4}
+.tg .glow{fill:none;stroke:var(--volt2);stroke-width:14;stroke-linecap:round;opacity:.12}
+.tg .pre{fill:none;stroke:#ffffff2e;stroke-width:3;stroke-dasharray:5 7}
+.tg .tier{stroke:#ffffff0d;stroke-width:1.5}
+.tal{position:absolute;width:19%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.78);border-radius:9px;border:0;padding:0;background:var(--night);cursor:pointer;overflow:visible;transition:transform .15s}
+.tal img{width:100%;height:100%;border-radius:9px;display:block;filter:grayscale(1) brightness(.5);opacity:.6;box-shadow:0 0 0 1px #ffffff1a}
+.tal.on{transform:translate(-50%,-50%)}
+.tal.on img{filter:none;opacity:1;box-shadow:0 0 0 2px var(--volt),0 3px 8px #0007}
+.tal.full img{box-shadow:0 0 0 2px var(--volt2),0 0 14px #9bdb6b88}
+.tal .rk{position:absolute;right:-6px;bottom:-6px;background:#0A1512;border:1px solid #ffffff2a;border-radius:6px;font-size:11.5px;padding:0 4px;line-height:17px;color:var(--mist2)}
+.tal:not(.on) .rk{font-size:13px}
+.tal.on .rk{color:var(--ink);background:var(--volt);border-color:var(--volt);font-weight:600}
+.tal:focus-visible{outline:2px solid var(--mist);outline-offset:3px}
+details.tree{padding:0}
+details.tree>summary{list-style:none;cursor:pointer;padding:12px}
+details.tree>summary::-webkit-details-marker{display:none}
+details.tree>summary h3{margin:0}
+details.tree>summary span{display:block;color:var(--mist2);font-size:14px;margin-top:2px}
+details.tree .tg{margin-bottom:14px}
+.order{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 10px;font-size:14px}
+.order div{display:flex;gap:8px;padding:3px 0;border-bottom:1px solid #ffffff10}
+.order b{font-family:var(--disp);font-weight:800;color:var(--volt2);width:26px;text-align:right;flex:none}
+
+/* feuille du bas */
+.sheetbg{position:fixed;inset:0;background:#000b;z-index:40;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:#17302A;border-radius:16px 16px 0 0;max-width:720px;margin:0 auto;
+  padding:16px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .22s ease;max-height:80vh;overflow:auto}
+.sheet.on{transform:none}
+.sheet .hd{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.sheet .hd img{width:48px;height:48px;border-radius:8px}
+.sheet .x{margin-left:auto;background:none;border:0;font-size:26px;color:var(--rain);cursor:pointer;line-height:1}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--mist);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.src-list{font-size:13.5px;color:var(--mist2);padding-left:18px}
+.src-list li{margin-bottom:4px}
+footer{color:var(--mist2);font-size:13px;margin:24px 0 10px}
+header .ttl{padding-right:92px}
+.lvbtn{position:absolute;right:0;top:18px;z-index:2;border:1px solid var(--volt);background:#0D1A16;color:var(--volt2);border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:14px}
+body:not([data-v="guide"]) .lvbtn{top:12px}
+.lvpick{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0 6px}
+.lvpick button{width:52px;height:52px;border-radius:50%;border:2px solid var(--volt);background:none;color:var(--volt2);font-size:28px;cursor:pointer}
+.lvpick b{font-family:var(--disp);font-weight:800;font-size:56px;min-width:80px;text-align:center}
+.prog{background:var(--cloud);border-radius:var(--r-md);padding:12px 14px;margin:0 0 4px}
+.prog .bar{height:10px;background:#00000040;border-radius:999px;overflow:hidden;margin-top:8px}
+.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--volt),var(--volt2));border-radius:999px;transition:width .3s}
+.prog b{font-family:var(--disp);font-weight:800;font-size:24px;color:var(--volt2)}
+.chip.lv.far{background:#5a2b22;color:#f3c2ad}
+.farm.far{opacity:.82}
+.farm .when{display:inline-block;font-size:12px;background:#5a2b22;color:#f3c2ad;border-radius:4px;padding:1px 6px;margin-left:6px}
+.farm .now{display:inline-block;font-size:12px;background:#2f6b45;color:#d8f5d0;border-radius:4px;padding:1px 6px;margin-left:6px}
+.keys{background:#1B2F2A;border:1px solid #3D6656;border-radius:var(--r-md);padding:12px 14px;margin:0 0 14px}
+.keys h3{color:var(--volt2);margin-bottom:6px}
+.keys .k{padding:8px 0;border-top:1px solid #ffffff12;font-size:14.5px}
+.keys .k:first-of-type{border-top:0}
+.keys .k b{display:block;color:var(--mist)}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid #ffffff10;cursor:pointer}
+.ck input{width:22px;height:22px;flex:none;accent-color:var(--volt);margin-top:1px}
+.ck.done span{opacity:.55;text-decoration:line-through}
+.phase{margin:12px 0 0}
+.phase h4{font-family:var(--disp);font-size:16px;margin:0 0 2px;color:var(--volt2)}
+.phase .pm{font-size:13px;color:var(--rain);margin:0 0 4px}
+.me-form label{display:block;font-size:14px;color:var(--rain);margin:12px 0 4px}
+.me-form input,.me-form select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--cloud2);background:#0D1A16;color:var(--mist)}
+.me-top{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+.me-top .who{flex:1;min-width:0}
+.me-top h3{font-size:26px;line-height:1.05}
+.me-top .who span{display:block;color:var(--rain);font-size:13.5px}
+.ibtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--cloud2);background:var(--cloud);color:var(--mist);cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+.ibtn svg{width:20px;height:20px}
+.pd{display:grid;grid-template-columns:52px 1fr 52px;gap:6px;align-items:stretch;
+  background:radial-gradient(60% 55% at 50% 42%,#3A6B55 0%,#22443A 55%,#132620 100%);border-radius:var(--r-md);padding:10px;position:relative;overflow:hidden}
+.pd .colx{display:flex;flex-direction:column;gap:6px;z-index:2}
+.pd .mid{position:relative;min-height:100%;overflow:hidden}
+.pd .mid img{position:absolute;left:50%;top:50%;height:180%;width:auto;max-width:none;transform:translate(-50%,-57%);pointer-events:none;filter:drop-shadow(0 6px 12px #0008)}
+.pd .mid .noimg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mist2);font-size:13px;padding:10px}
+.pd .bot{grid-column:1/-1;display:flex;justify-content:center;gap:6px;z-index:2;margin-top:2px}
+.sl{position:relative;width:52px;height:52px;border-radius:9px;border:2px solid #ffffff22;background:#0A1512 center/cover no-repeat;padding:0;cursor:pointer;box-shadow:0 2px 6px #0006}
+.sl.q0{border-color:#9d9d9d88}.sl.q1{border-color:#ffffff66}.sl.q2{border-color:#1eff00aa}.sl.q3{border-color:#3d9bffcc}.sl.q4{border-color:#b75cffcc}.sl.q5{border-color:#ff8000cc}
+.sl.empty{background:repeating-linear-gradient(45deg,#0003 0 4px,#0000 4px 8px);border-style:dashed;cursor:default}
+.sl .st{position:absolute;right:-5px;top:-5px;width:18px;height:18px;border-radius:50%;background:var(--volt);color:var(--ink);font-size:11px;line-height:18px;text-align:center;font-weight:700}
+.sl:focus-visible{outline:2px solid var(--volt2)}
+.me-meta{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mist2);margin:8px 2px 0}
+.me-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 0}
+.me-stats div{background:var(--cloud);border-radius:8px;padding:7px 6px;text-align:center}
+.me-stats b{display:block;font-family:var(--disp);font-weight:800;font-size:21px;line-height:1.05}
+.me-stats span{font-size:11.5px;color:var(--rain);line-height:1.15;display:block}
+.me-stats .hl b{color:var(--volt2)}
+@media (min-width:600px){.pd{grid-template-columns:60px 1fr 60px}.sl{width:60px;height:60px}}
+.whtt{font-size:14.5px;line-height:1.45;background:#0A1512;border:1px solid #ffffff1a;border-radius:var(--r-sm);padding:10px 12px;margin:4px 0 12px}
+.whtt table{border-collapse:collapse;width:100%}
+.whtt td,.whtt th{padding:0;vertical-align:top;text-align:left;font-weight:400}
+.whtt th{text-align:right;padding-left:10px}
+.whtt b{font-size:16px}
+.whtt .q{color:#ffd100}.whtt .q0{color:#9d9d9d}.whtt .q1{color:#fff}.whtt .q2{color:var(--q2)}.whtt .q3{color:var(--q3)}.whtt .q4{color:var(--q4)}.whtt .q5{color:#ff8000}
+.whtt .whtt-extra{color:var(--mist2);font-size:13px}
+.whtt .indent,.whtt .whtt-indent{padding-left:10px}
+body:not([data-v="guide"]) header{padding:14px 0 0}
+body:not([data-v="guide"]) .ttl{font-size:24px}
+body:not([data-v="guide"]) .ttl small{font-size:13.5px;margin-top:2px}
+body:not([data-v="guide"]) .sub,body:not([data-v="guide"]) .bolt{display:none}
+@media (min-width:600px){.ttl{font-size:56px}.ds .t{font-size:13px}.bolt{right:110px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="bolt" viewBox="0 0 100 140" aria-hidden="true"><path d="M50 4C88 34 92 92 50 132C8 92 12 34 50 4Z" fill="#9BDB6B"/><path d="M50 10V136M50 40L30 26M50 40L70 26M50 66L26 50M50 66L74 50M50 92L28 78M50 92L72 78" stroke="#0F1D19" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <button class="lvbtn" id="lvbtn" aria-label="Changer ton niveau">Niv. 58</button>
+    <h1 class="ttl">Carnet du druide<small>Restauration · elfe de la nuit · cuir et enchantement</small></h1>
+    <p class="sub">Tes soins poussent sur la durée, tes deux spés font le reste. Tout pour préparer ton druide au niveau 60, à jour du 8 décembre.</p>
+  </header>
+
+  <!-- ===================== GUIDE ===================== -->
+  <section class="view" id="v-guide" aria-label="Guide">
+    <div class="news" id="news"></div>
+    <div id="leaves"></div>
+    <details class="leaf"><summary><div class="st"><h3>Sources</h3><span>D'où viennent les infos, et leur date</span></div></summary>
+      <div class="leafbody"><ul class="src-list" id="sources"></ul></div></details>
+  </section>
+
+  <!-- ===================== ÉQUIPEMENT ===================== -->
+  <section class="view" id="v-gear" aria-label="Équipement">
+    <h2>Équipement pré-raid</h2>
+    <p class="mut small">Le meilleur équipement avant les raids, selon Method. Touche <b>+</b> pour l'ajouter à ta fiche, et un nom pour voir sa fiche Wowhead.</p>
+    <div class="prog" id="prog"></div>
+    <div class="seg" role="tablist">
+      <button role="tab" id="seg-list" aria-selected="true">Pré-BiS</button>
+      <button role="tab" id="seg-farm" aria-selected="false">Par donjon</button>
+      <button role="tab" id="seg-doll" aria-selected="false">Ma fiche <span class="cnt" id="cnt">0/17</span></button>
+    </div>
+    <div id="g-list"></div>
+    <div id="g-farm" hidden></div>
+    <div id="g-doll" hidden></div>
+  </section>
+
+  <!-- ===================== TALENTS ===================== -->
+  <section class="view" id="v-tal" aria-label="Talents">
+    <div id="trees"></div>
+  </section>
+
+  <!-- ===================== MON PERSO ===================== -->
+  <section class="view" id="v-me" aria-label="Mon druide">
+    <div id="me"></div>
+  </section>
+
+  <footer><b>L'avoir comme une appli</b> : sur Android, menu ⋮ du navigateur puis « Ajouter à l'écran d'accueil ». Sur iPhone, bouton Partager puis « Sur l'écran d'accueil ». Une fois ouvert une première fois, il marche même avec une connexion faible. <br><button class="btn" id="installagain" style="margin-top:8px">Revoir comment l'installer</button><br><br>Guide perso, non officiel. Fiches : Wowhead WoW Forever (français).</footer>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="Menus">
+  <button role="tab" data-v="guide" aria-selected="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C19 7 19 16 12 21C5 16 5 7 12 2Z"/><path d="M12 6v17M12 10l-3-2M12 10l3-2M12 14l-4-3M12 14l4-3"/></svg>Guide</button>
+  <button role="tab" data-v="gear" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3l4 2 4-2 4 3-2 5h-2v10H8V11H6L4 6z"/></svg>Équipement</button>
+  <button role="tab" data-v="me" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Mon perso</button>
+  <button role="tab" data-v="tal" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2"/><circle cx="5" cy="20" r="2"/><circle cx="19" cy="20" r="2"/><path d="M12 6l-2 5h4l-3 4M11 15l-5 4M13 13l5 5"/></svg>Talents</button>
+</nav>
+
+<div class="sheetbg" id="sheetbg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- outils ---------- */
+const WH = "https://www.wowhead.com/forever/fr/";
+const IC = n => "https://wow.zamimg.com/images/wow/icons/medium/" + n + ".jpg";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const S = (id, n) => `<a class="wh" href="${WH}spell=${id}" target="_blank" rel="noopener">${n}</a>`;
+const Q = (id, n) => `<a class="wh" href="${WH}quest=${id}" target="_blank" rel="noopener">${n}</a>`;
+const I = (id, n, q) => `<a class="wh q${q||1}" href="${WH}item=${id}" target="_blank" rel="noopener">${n}</a>`;
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1800); }
+let LV = store.get("dr-lv", 58);
+
+/* ---------- GUIDE ---------- */
+const NEWS = {
+  title: "À savoir dans Forever",
+  rows: [
+    [S(408120,"Croissance sauvage") + " : le talent final. 3 s d'incantation, soigne la cible et son groupe sur 7 s, surtout au début.", "Talent"],
+    [S(18562,"Prompte guérison") + " dès 16 points : soin instantané sur une cible qui a ta " + S(25299,"Récupération") + " ou ton " + S(9858,"Rétablissement") + ".", "Talent"],
+    ["Floraison : quand Récupération ou Rétablissement va <b>jusqu'au bout</b>, la cible reçoit 100 % de ton Esprit. N'écrase pas tes soins sur la durée.", "Talent"],
+    [S(16864,"Augure de clarté") + " fait partie du druide dès le niveau 20 : plus besoin de talent.", "Base"],
+    ["Tes soins sur la durée peuvent faire des critiques. La hâte accélère tes incantations, pas leurs ticks.", "Forever"]
+  ],
+  ok: "Rien n'a changé pour la Restauration aux correctifs des 4 et 7 décembre (seulement l'ours farouche). Les raids ouvrent le 9 décembre : Barrow Deeps (10), Sommet d'Hyjal (20) et Onyxia (40)."
+};
+
+const LEARN = [
+  [58, S(9841,"Récupération") + " rang 10"],
+  [58, S(9835,"Éclat lunaire") + " rang 10"],
+  [58, S(9853,"Sarments") + " rang 6"],
+  [58, S(18658,"Hibernation") + " rang 3"],
+  [60, S(25297,"Toucher guérisseur") + " rang 11"],
+  [60, S(25299,"Récupération") + " rang 11"],
+  [60, S(9858,"Rétablissement") + " rang 9"],
+  [60, S(9863,"Tranquillité") + " rang 4"],
+  [60, S(20748,"Renaissance") + " rang 5 (Graine de bois de fer)"],
+  [60, S(9885,"Marque du fauve") + " rang 7 et " + S(21850,"Don du fauve") + " rang 2 (Ronceterre sauvage)"],
+  [60, S(24977,"Essaim d'insectes") + " rang 5, " + S(25298,"Feu stellaire") + " rang 7, " + S(17402,"Ouragan") + " rang 3"]
+];
+function routeHTML(){
+  const next = (LEARN.find(l => l[0] > LV) || [0])[0];
+  return `<p class="small mut">Chez ton maître des druides. Selon ton niveau (bouton en haut) : déjà appris en grisé, prochain palier en surbrillance.</p>` +
+    LEARN.map(l => `<div class="learn${l[0] <= LV ? " done" : l[0] === next ? " next" : ""}"><b>${l[0]}</b><span>${l[1]}</span></div>`).join("") +
+    `<h3 class="sub3">À lancer dès maintenant</h3><ul>
+<li><b>Aube d'argent Honoré</b> : obligatoire pour les parties 3 et 4 du T0.5. Les quêtes des Maleterres, de Stratholme et de la Scholomance la montent.</li>
+<li><b>Accès à Onyxia</b> : chaque joueur doit avoir l'Amulette de Feu-drake dans ses sacs. La chaîne est longue (volet « Raids ») : commence-la tôt.</li>
+<li><b>Tarnished Undermine Real</b> : dès le niveau 55, chaque boss de donjon de fin de jeu en donne une par jour. Il t'en faut beaucoup (voir Équipement, Par donjon).</li>
+<li><b>Faveur marchande</b> : remplis des caisses égarées et rends-les au camp de l'Azeroth Commerce Authority (Trois-Chemins, Les Carmines). Elle paie des recettes d'enchantement utiles pour toi.</li>
+<li><b>Garde chaque pièce du Cœur-sauvage</b> (T0) : la chaîne T0.5 les transforme en Cœur-Farouche.</li>
+</ul>`;
+}
+
+const LEAVES = [
+  { icon:"spell_nature_healingtouch", t:"L'essentiel", s:"Ce qui fait le druide Restauration", h:`
+<ul>
+<li><b>Tes forces</b> : très polyvalent, solide, et tu soignes en te déplaçant mieux que les autres soigneurs. Facile à prendre en main. <b>Tes faiblesses</b> : la mana sur les longs combats, et aucune dissipation de magie ni de maladie.</li>
+<li><b>Tes soins</b> : ${S(25299,"Récupération")} (sur la durée, instantané), ${S(9858,"Rétablissement")} (un soin direct, puis sur la durée), ${S(18562,"Prompte guérison")} (instantané, sur une cible qui a l'un des deux), ${S(25297,"Toucher guérisseur")} (le gros soin, lent), ${S(9863,"Tranquillité")} (le groupe) et, en spé 2, ${S(408120,"Croissance sauvage")}.</li>
+<li><b>Ton bouton d'urgence</b> : ${S(17116,"Rapidité de la nature")} puis ${S(25297,"Toucher guérisseur")}, instantané. La macro est plus bas.</li>
+<li><b>Ton utilité</b> : ${S(20748,"Renaissance")} en plein combat, ${S(29166,"Innervation")}, ${S(21850,"Don du fauve")}, ${S(2893,"Abolir le poison")}, ${S(2782,"Délivrance de la malédiction")}, et ${S(22812,"Écorce")} pour encaisser.</li>
+</ul>`},
+  { icon:"spell_nature_naturesblessing", t:"Spé 1 · NGRG", s:"Grâce de la nature et Rétablissement : comment la jouer", h:`
+<p>NGRG veut dire <b>Grâce de la nature + Rétablissement</b>. ${S(9858,"Rétablissement")} a 50 % de critique en plus grâce à Rétablissement amélioré ; chaque critique déclenche ${S(16880,"Grâce de la nature")}, qui accélère tes sorts et ton temps global de 10 % pendant 3 s. Tu enchaînes donc des Rétablissements de plus en plus vite.</p>
+<ol class="prio">
+<li>${S(9858,"Rétablissement")} : ton soin principal, sur le tank et sur qui descend.</li>
+<li>${S(25299,"Récupération")} avant les dégâts prévisibles, ou en plus d'un Rétablissement.</li>
+<li>${S(18562,"Prompte guérison")} dès qu'une cible avec un de tes soins sur la durée en a besoin.</li>
+<li>${S(17116,"Rapidité de la nature")} + ${S(25297,"Toucher guérisseur")} si quelqu'un va mourir.</li>
+<li>En solo ou quand le groupe est stable : ${S(9912,"Colère")} plus rapide et moins chère (Colère stellaire), ${S(9835,"Éclat lunaire")}.</li>
+</ol>
+<div class="note"><b>À retenir.</b> Pas de Croissance sauvage dans cette spé : tes soins de groupe passent par Récupération et Tranquillité. Ses 21 points d'Équilibre rendent la montée et le farm bien plus agréables.</div>`},
+  { icon:"ability_druid_flourish", t:"Spé 2 · Full heal", s:"Restauration profonde avec Essaim d'insectes", h:`
+<p>La spé de donjon et de raid du guide de DoubleZug : <b>35 points en Restauration</b> jusqu'à ${S(408120,"Croissance sauvage")}, et 16 en Équilibre pour ${S(24977,"Essaim d'insectes")}.</p>
+<ol class="prio">
+<li>Garde au moins ${S(9858,"Rétablissement")} sur le tank, pour pouvoir lui lancer ${S(18562,"Prompte guérison")}.</li>
+<li>${S(18562,"Prompte guérison")} presque à chaque recharge, sur qui a besoin d'un soin immédiat.</li>
+<li>${S(408120,"Croissance sauvage")} seulement si 4 ou 5 joueurs du même groupe sont blessés : elle vide ta mana.</li>
+<li>${S(9858,"Rétablissement")} en remplissage, puis ${S(25299,"Récupération")} sur qui en a encore besoin.</li>
+<li>${S(25297,"Toucher guérisseur")} en dernier recours : peu efficace face aux autres soigneurs.</li>
+<li>${S(24977,"Essaim d'insectes")} sur le boss si personne ne le met : −2 % de chances de toucher pour lui.</li>
+</ol>
+<div class="note"><b>Augure de clarté.</b> Quand il se déclenche, ton prochain sort est gratuit : garde-le pour un sort cher comme Croissance sauvage ou Rétablissement.</div>`},
+  { icon:"spell_nature_rejuvenation", t:"De 58 à 60", s:"Sorts à apprendre et choses à lancer", id:"route"},
+  { icon:"inv_misc_bag_10", t:"Avant d'entrer en donjon", s:"La liste à cocher", id:"check"},
+  { icon:"spell_nature_resistnature", t:"Soigner en donjon", s:"Les bons réflexes, d'après DoubleZug", h:`
+<h3 style="margin-bottom:8px">Tes priorités</h3>
+<ol class="prio">
+<li><b>Éviter la mort de tout le groupe</b>. Le reste passe après.</li>
+<li><b>Éviter les morts</b>, en commençant par le tank et toi, puis ceux qui peuvent ressusciter.</li>
+<li><b>L'utilité</b> : ${S(29166,"Innervation")}, ${S(9853,"Sarments")} sur un monstre, ${S(9907,"Lucioles")} sur le boss.</li>
+<li><b>Les dégâts</b>, seulement si la mana le permet.</li>
+</ol>
+<ul style="margin-top:10px">
+<li>Dans Forever, on ne meurt presque jamais en 1 ou 2 coups : une barre de vie de DPS représente 15 à 30 s. Laisse-la descendre un peu si ça t'évite de tomber à court de mana.</li>
+<li>Soigne par <b>petites séries</b>, puis arrête de lancer des sorts : ta mana remonte pleinement 5 s après ton dernier sort.</li>
+<li>Pendant les temps morts, tape au corps à corps ou lance ${S(9912,"Colère")} : ça peut déclencher ${S(16864,"Augure de clarté")}.</li>
+<li>${S(9863,"Tranquillité")} est un sort d'<b>économie</b> : peu de soins à la seconde, mais très peu cher. Pas pour une urgence.</li>
+</ul>
+<h3 class="sub3">Les rangs utiles au niveau 60</h3>
+<dl class="kv">
+<dt>Toucher 11</dt><dd>2 175 à 2 562 · 840 mana<span class="alt">3,5 s, 3 s avec Naturaliste.</span></dd>
+<dt>Toucher 10</dt><dd>1 795 à 2 111 · 755 mana</dd>
+<dt>Rétabl. 9</dt><dd>999 à 1 111, puis 994 en 21 s · 525 mana</dd>
+<dt>Rétabl. 8</dt><dd>801 à 893, puis 791 · 445 mana</dd>
+<dt>Récup. 11</dt><dd>776 en 12 s · 360 mana</dd>
+<dt>Récup. 10</dt><dd>644 en 12 s · 335 mana</dd>
+<dt>Tranquillité 4</dt><dd>291 au groupe toutes les 2 s, 10 s · 925 mana</dd>
+</dl>
+<p class="small mut">Valeurs de base, sans ta puissance des soins ni tes talents. Splendeur de la nature allonge Récupération de 3 s et Rétablissement de 6 s.</p>`},
+  { icon:"spell_nature_lightning", t:"Mana", s:"Ce qui te fait tenir", h:`
+<ul>
+<li><b>Renvoi</b> (talent) : 50 % de ta récupération de mana continue pendant que tu soignes.</li>
+<li>${S(29166,"Innervation")} : +400 % de récupération pendant 20 s. Sur toi, ou sur un autre soigneur à court.</li>
+<li>${S(16864,"Augure de clarté")} : sort gratuit. Garde-le pour Rétablissement ou Croissance sauvage.</li>
+<li><b>L'Esprit</b> compte double pour toi : il remonte ta mana et Floraison soigne d'autant (et Esprit vif l'augmente de 15 %).</li>
+<li>Ne remplace pas un soin sur la durée qui a encore plusieurs ticks : tu perds de la mana et Floraison.</li>
+<li>${I(13444,"Potion de mana majeure",1)} ou ${I(18253,"Potion de régénération majeure",1)} : 2 min de recharge commune.</li>
+<li>Entre deux combats : ${I(249870,"Thé des sages",1)}, qui rend 2 821 mana et donne +44 soins pendant 15 min.</li>
+</ul>`},
+  { icon:"spell_holy_blessingofagility", t:"Caractéristiques", s:"Quoi chercher sur l'équipement", h:`
+<p><b>Selon Method</b> :</p>
+<ol class="prio">
+<li><b>Puissance des soins</b> : ajoute directement à tous tes soins.</li>
+<li><b>Intelligence</b> : 15 mana par point, et un peu de critique.</li>
+<li><b>Esprit</b> : ta mana hors incantation, et Floraison et Esprit vif le rendent encore meilleur.</li>
+<li><b>Mana toutes les 5 s</b> : de la mana en continu, même en combat.</li>
+<li><b>Critique</b> : plus de soins, y compris sur la durée dans Forever.</li>
+<li><b>Hâte</b> : accélère tes incantations et ton temps global, pas les ticks.</li>
+</ol>
+<div class="note">La fiche (onglet Équipement) additionne ta puissance des soins, ton Intelligence et ton Esprit.</div>`},
+  { icon:"inv_enchant_shardbrilliantsmall", t:"Enchantements et consommables", s:"Ce que Method conseille, et ce que tu peux faire toi-même", id:"ench"},
+  { icon:"trade_leatherworking", t:"Tes métiers et ta race", s:"Travail du cuir, Enchantement, elfe de la nuit", h:`
+<p><b>Travail du cuir</b> : deux pièces de ton pré-BiS sont pour toi.</p>
+<dl class="kv">
+<dt>Tête</dt><dd>${I(252561,"Couronne vivante",4)} · Cuir 300<span class="alt">Patron sur les Warpwood Treants (Hache-Tripes Est). 20 Cuirs robustes, 20 Essences de vie, 20 Essences d'eau, 10 Pristine Scale, 4 Cuirs robustes traités, 10 Fils runiques, 20 Fel Leather.</span></dd>
+<dt>Dos</dt><dd>${I(18510,"Peau du Fauve",4)} · Cuir 300<span class="alt">Patron dans la réserve de Knot Thimblejack (Hache-Tripes Nord). 30 Cuirs robustes, 12 Essences de vie, 10 Essences d'eau, 8 Acides de larve, 3 Cuirs robustes traités, 8 Fils runiques.</span></dd>
+</dl>
+<p><b>Enchantement</b> : tu enchantes ton propre équipement (détails dans le volet précédent), et tu peux fabriquer l'${I(279250,"Idole de rapidité",4)} (Enchantement 300). Sa formule n'a pas encore de source connue : surveille-la, l'idole se vend aussi à l'hôtel des ventes.</p>
+<p>Pour la chaîne T0.5, tu fabriques toi-même le <b>Cuir enchanté</b> (Enchantement), le <b>Cuir robuste traité</b> (Cuir) et les <b>Grands éclats brillants</b> (en désenchantant).</p>
+<p class="small mut">Method classe Cuir + Dépeçage et Herboristerie + Alchimie en tête pour un druide restauration. Ton duo Cuir + Enchantement est plus coûteux en matériaux, mais il t'équipe et t'enchante toi-même : garde-le.</p>
+<p><b>Elfe de la nuit</b> : ${S(20580,"Camouflage dans l'ombre")} pour te rendre discret, et ${S(20585,"Esprit feu follet")} (+75 % de vitesse en fantôme, pratique après une mort). Method donne un léger avantage au Skyborne grâce à sa hâte, mais les écarts entre races sont minimes.</p>`},
+  { icon:"inv_misc_note_01", t:"Macros", s:"À copier dans le jeu (/macro)", h:`
+<p class="small">Soin sur l'allié survolé, sinon sur ta cible, sinon sur toi. Change le nom du sort pour Récupération, Prompte guérison ou Toucher guérisseur :</p>
+<div class="macro">#showtooltip
+/use [@mouseover,help,nodead][@target,help,nodead][@player] Rétablissement<button class="copy">Copier</button></div>
+<p class="small">Le bouton d'urgence : quitte la forme, puis soin instantané.</p>
+<div class="macro">#showtooltip Toucher guérisseur
+/stopcasting
+/cancelform [noform:0]
+/use Rapidité de la nature
+/use [@mouseover,help,nodead][@target,help,nodead][@player] Toucher guérisseur<button class="copy">Copier</button></div>
+<p class="small">Innervation sur l'allié survolé, sinon sur toi :</p>
+<div class="macro">#showtooltip
+/use [@mouseover,help,nodead][@player] Innervation<button class="copy">Copier</button></div>
+<p class="small">La bonne forme pour se déplacer :</p>
+<div class="macro">#showtooltip
+/cast [swimming] Forme aquatique; [outdoors] Forme de voyage; Forme de félin<button class="copy">Copier</button></div>`},
+  { icon:"inv_misc_head_dragon_black", t:"Raids", s:"Ouverture le 9 décembre", id:"raids"},
+  { icon:"inv_chest_plate06", t:"Le Cœur-Farouche (T0.5)", s:"La chaîne pour 5 pièces de ton pré-BiS", id:"t05"}
+];
+
+const CHECK = [
+ "Marque du fauve ou Don du fauve sur le groupe (Ronceterre sauvage)",
+ "Épines sur le tank",
+ "Graines de bois de fer pour Renaissance (inutiles avec le talent d'héritage Économie des composants)",
+ "Flacon ou élixirs, Thé des sages",
+ "Potions de mana ou de régénération majeures",
+ "Huile de sorcier brillante sur l'arme",
+ "Macros de soin au survol sur ta barre",
+ "Bonne spé active (spé 2 pour soigner)",
+ "Équipement réparé, sacs vidés",
+ "Clé du donjon si besoin (voir Équipement, Par donjon)"
+];
+let checks = store.get("dr-check", {});
+function checkHTML(){
+  return `<p class="small mut">Coche au fur et à mesure. Le bouton remet tout à zéro avant la sortie suivante.</p>` +
+    CHECK.map((c, i) => `<label class="ck${checks[i]?" done":""}"><input type="checkbox" data-ck="${i}"${checks[i]?" checked":""}><span>${c}</span></label>`).join("") +
+    `<div class="btnrow" style="margin:10px 0 0"><button class="btn" id="ckreset">Tout décocher</button></div>`;
+}
+function bindChecks(){
+  document.querySelectorAll("input[data-ck]").forEach(c => c.addEventListener("change", () => {
+    const i = c.dataset.ck; if (c.checked) checks[i] = 1; else delete checks[i];
+    store.set("dr-check", checks); c.closest(".ck").classList.toggle("done", c.checked);
+  }));
+  const r = $("#ckreset"); if (r) r.addEventListener("click", () => {
+    checks = {}; store.set("dr-check", checks);
+    document.querySelectorAll("input[data-ck]").forEach(c => { c.checked = false; c.closest(".ck").classList.remove("done"); });
+  });
+}
+
+/* listes à cocher gardées : T0.5 et accès à Onyxia */
+const T05 = [
+ {h:"Avant de commencer", m:"Niveau 58 · environ 600 à 700 po et 12 à 20 h en tout (Method)", s:[
+  "Les pièces T0 « Cœur-sauvage » de la partie en cours (coche-les dans Équipement, Par donjon)",
+  "Aube d'argent Honoré, nécessaire pour les parties 3 et 4",
+  "À chaque remise, choisis la boîte de la version <b>Restauration</b>"]},
+ {h:"Partie 1 · Poignets", m:"20 po · rends les Brassards du Coeur-sauvage", s:[
+  "Deliana, à Forgefer : quête « An Earnest Proposition »",
+  "15 Winterspring Blood Samples (Berceau-de-l'Hiver), seulement quand la quête est en cours"]},
+ {h:"Partie 2 · Ceinture et mains", m:"Environ 80 po · rends la Ceinture et les Gants du Coeur-sauvage", s:[
+  "Mux Manascrambler, à Gadgetzan : « A Supernatural Device »",
+  "Distillateur : 1 Delicate Arcanite Converter, 4 Essences éternelles supérieures, 10 Huiles de pierre-écaille, 25 Cendres volcaniques, 40 po",
+  "12 ectoplasmes de chaque sorte : Silithus, Berceau-de-l'Hiver, Maleterres de l'Est",
+  "Noyau de magma sur Magma Lord Bokk (sud des Steppes ardentes)",
+  "Fel Elemental Rod chez Vi'el (Berceau-de-l'Hiver), 40 po",
+  "Retour à Deliana. <b>Ne détruis jamais le révélateur de fantômes</b>"]},
+ {h:"Partie 3 · Pieds, jambes, épaules", m:"Environ 300 po · rends les Bottes, le Kilt et les Spallières du Coeur-sauvage", s:[
+  "Anthion Harmon, devant l'entrée de service de Stratholme (avec le révélateur)",
+  "Baron Vaillefendre tué en moins de 45 min pour sauver Ysida",
+  "Matériaux : 20 Cuirs enchantés, 3 Étoffes lunaires, 3 Barres de sombrefer, 4 Cuirs robustes traités, 4 Runes sombres, 8 Grands éclats brillants",
+  "25 Ogre Warbeads et 1 Jeering Spectre's Essence (Scholomance)",
+  "Bannière à Falrin Treeshaper (Hache-Tripes Ouest), puis Theldren dans l'arène des Profondeurs de Rochenoire"]},
+ {h:"Partie 4 · Tête et torse", m:"Environ 120 po · rends la Coiffe et le Gilet du Coeur-sauvage", s:[
+  "Bodley, sur le balcon du Mont Rochenoire, et le Brasero de l'appel (Aube d'argent Honoré)",
+  "Quête de druide : Starbreeze Village Relic (Frostwhisper Gorge, Berceau-de-l'Hiver)",
+  "Quête de druide : Druidical Remains (Hive'Regal, Silithus)",
+  "Invoquer Isalien à Hache-Tripes Est, dans la salle d'Alzzin the Wildshaper",
+  "Invoquer Mor Grayhoof au Pic Rochenoire inférieur, dans la salle du maître de guerre Voone",
+  "1 Flacon de pouvoir suprême, puis Lord Valthalak au Pic Rochenoire supérieur (combat à 10)"]}
+];
+const ONY = [
+ "Helendis Riverhorn (Steppes ardentes) : « Dragonkin Menace »",
+ "Les six quêtes « The True Masters », jusqu'au maréchal Maxwell au Guet de Morgan",
+ "Délivrer le maréchal Windsor dans les Profondeurs de Rochenoire et l'escorter",
+ "Hurlevent : « The Great Masquerade », puis « The Dragon's Eye » avec Bolvar",
+ "Sang du champion des dragons noirs sur le Général Drakkisath (Pic Rochenoire supérieur) : tu reçois l'Amulette de Feu-drake"
+];
+let t05 = store.get("dr-t05", {});
+let ony = store.get("dr-ony", {});
+function listHTML(data, state, key){
+  let n = 0, all = 0;
+  const body = data.map((p, pi) => `<div class="phase"><h4>${p.h}</h4>${p.m ? `<div class="pm">${p.m}</div>` : ""}` + p.s.map((s, si) => {
+    const k = pi + "-" + si; all++; if (state[k]) n++;
+    return `<label class="ck${state[k]?" done":""}"><input type="checkbox" data-${key}="${k}"${state[k]?" checked":""}><span>${s}</span></label>`;
+  }).join("") + `</div>`).join("");
+  return {n, all, body};
+}
+function progHTML(id, n, all){
+  return `<div class="prog" style="margin:8px 0"><div style="display:flex;justify-content:space-between;align-items:baseline"><span>Étapes faites</span><b id="${id}n">${n} / ${all}</b></div><div class="bar"><i id="${id}b" style="width:${Math.round(100*n/all)}%"></i></div></div>`;
+}
+function t05HTML(){
+  const {n, all, body} = listHTML(T05, t05, "t5");
+  return `<p class="small mut">Cinq pièces de ton pré-BiS sont des Cœur-Farouche (mains, jambes, pieds, plus tête et épaules en alternative). On les obtient en améliorant l'ensemble T0, en quatre parties. Coche au fur et à mesure.</p>` + progHTML("t5", n, all) + body;
+}
+function raidsHTML(){
+  const {n, all, body} = listHTML([{h:"Accès à Onyxia (Alliance)", m:"", s:ONY}], ony, "on");
+  return `<dl class="kv">
+<dt>Barrow Deeps</dt><dd>10 joueurs · 8 boss<span class="alt">Mont Hyjal. Pas d'accès à débloquer.</span></dd>
+<dt>Sommet d'Hyjal</dt><dd>20 joueurs · 13 boss<span class="alt">Mont Hyjal. Pas d'accès à débloquer. ${I(274276,"Flacon de rapidité naturelle",1)} : +2 % de hâte sur le mont Hyjal.</span></dd>
+<dt>Onyxia</dt><dd>40 joueurs · 1 boss<span class="alt">Marécage d'Âprefange. Amulette de Feu-drake obligatoire, et de la résistance au feu conseillée.</span></dd>
+</dl>
+<p class="small mut">Réinitialisation chaque mercredi à 5 h (Europe). Les guides des boss arrivent avec l'ouverture : cette page sera complétée.</p>` + progHTML("on", n, all) + body;
+}
+function bindList(key, state, storeKey, data, id){
+  document.querySelectorAll(`input[data-${key}]`).forEach(c => c.addEventListener("change", () => {
+    const k = c.dataset[key]; if (c.checked) state[k] = 1; else delete state[k];
+    store.set(storeKey, state); c.closest(".ck").classList.toggle("done", c.checked);
+    const all = data.reduce((a, p) => a + p.s.length, 0), n = Object.keys(state).length;
+    $("#" + id + "n").textContent = n + " / " + all; $("#" + id + "b").style.width = Math.round(100 * n / all) + "%";
+  }));
+}
+
+const ENCH = [
+  ["Arme 1 main", S(1248757,"Clairvoyance"), "Formule : 45 Faveur marchande"],
+  ["Bâton", S(1248636,"Mighty Healing Power"), "Formule : 240 Faveur marchande"],
+  ["Main gauche", S(1219578,"Esprit remarquable"), ""],
+  ["Tête", S(15406,"Petit cristal des arcanes") + " (+8 Esprit)", "Pas un enchantement : un objet à appliquer"],
+  ["Jambes", S(15406,"Petit cristal des arcanes") + " (+8 Esprit)", ""],
+  ["Cou", S(1249058,"Pouvoir de guérison"), "Formule : 120 Faveur marchande"],
+  ["Épaules", I(18182,"Mantelet de l'Aube chromatique",3), "+5 à toutes les résistances"],
+  ["Dos", S(20014,"Résistance supérieure"), "Formule : monstres du Temple englouti. " + S(25084,"Discrétion") + " plus tard"],
+  ["Torse", S(20028,"Intelligence majeure"), "Formule : Enchanteur écarlate (Maleterres de l'Est). Sinon " + S(20025,"Caract. supérieures")],
+  ["Poignets", S(23802,"Pouvoir de guérison"), "Formule : Aube d'argent Révéré. Sinon " + S(1248661,"Intelligence excellente") + " (240 Faveur)"],
+  ["Mains", S(25079,"Pouvoir de guérison"), "Formule : source pas encore connue"],
+  ["Pieds", S(20024,"Esprit"), "Formule : butin aléatoire. Sinon " + S(20020,"Endurance supérieure")]
+];
+const CONSO = [
+  ["Flacon", I(13511,"Flacon de sagesse distillée",1)+" (+2 000 mana max, 2 h)", "Sur Hyjal : "+I(274276,"Flacon de rapidité naturelle",1)],
+  ["Élixirs", I(250333,"Élixir des clercs supérieur",1)+" (+40 soins)", "et "+I(13447,"Elixir des Sages",1)+" (+18 Int et Esprit)"],
+  ["Potions", I(13444,"Mana majeure",1)+" ou "+I(18253,"Régénération majeure",1), I(250949,"Potion de soigneur majeure",1)+" (+88 soins 30 s), "+I(20008,"Vive action",1)+" contre les étourdissements"],
+  ["Repas", I(249870,"Thé des sages",1)+" (+44 soins, 15 min)", "Rend aussi 2 821 mana"],
+  ["Huile", I(20749,"Huile de sorcier brillante",1), "Formule d'enchantement : tribu Zandalar Honoré"]
+];
+
+const SOURCES = [
+  '<a class="wh" href="https://www.method.gg/wow-forever/class-guides/restoration-druid/bis-gear-and-stats" target="_blank" rel="noopener">Method</a> (Birra) : pré-BiS et alternatives, caractéristiques, <a class="wh" href="https://www.method.gg/wow-forever/class-guides/restoration-druid/rotation-and-playstyle" target="_blank" rel="noopener">jeu</a>, <a class="wh" href="https://www.method.gg/wow-forever/class-guides/restoration-druid/enchants-and-consumables" target="_blank" rel="noopener">enchantements</a>, <a class="wh" href="https://www.method.gg/wow-forever/class-guides/restoration-druid/races-professions-and-other" target="_blank" rel="noopener">races et métiers</a>, <a class="wh" href="https://www.method.gg/wow-forever/class-guides/restoration-druid/interface-addons-and-macros" target="_blank" rel="noopener">macros</a>. Lu le 8 déc.',
+  'Spé 1 : <a class="wh" href="https://talentsforever.com/druid/60/4532220110001--055300310311305-lnm2rmq1uBAEHFC1ICDMtq1vwqy-12" target="_blank" rel="noopener">NGRG de MMARKERS</a> (Talents Forever, version du 4 déc.). Spé 2 : <a class="wh" href="https://mobalytics.gg/wow-forever/classes/restoration-druid-guide-doublezug" target="_blank" rel="noopener">DoubleZug</a> (Mobalytics, variante Insect Swarm, et son volet jeu).',
+  '<a class="wh" href="https://www.zockify.com/forever/druid/talents/" target="_blank" rel="noopener">Zockify</a> (5 déc.) : textes français des talents. Recettes de <a class="wh" href="https://www.zockify.com/forever/professions/leatherworking/recipes/" target="_blank" rel="noopener">cuir</a> et d\'<a class="wh" href="https://www.zockify.com/forever/professions/enchanting/recipes/" target="_blank" rel="noopener">enchantement</a>.',
+  'Wowhead WoW Forever (français) : noms, caractéristiques des objets et valeurs des sorts.',
+  '<a class="wh" href="https://www.method.gg/wow-forever/dungeon-tier-sets-and-full-tier-dungeon-set-quest-chain-guide-in-wow-forever" target="_blank" rel="noopener">Method</a> et <a class="wh" href="https://wowhandbook.com/endgame/t05-upgrade/" target="_blank" rel="noopener">WoW Handbook</a> : ensembles T0 et T0.5.',
+  '<a class="wh" href="https://www.method.gg/wow-forever/tarnished-undermine-reals-in-wow-forever-how-to-farm-them-and-all-items" target="_blank" rel="noopener">Method</a> : Tarnished Undermine Real. <a class="wh" href="https://www.wow-professions.com/forever/merchants-favor-durotar-supply-azeroth-commerce" target="_blank" rel="noopener">wow-professions</a> : Faveur marchande.',
+  '<a class="wh" href="https://www.warcrafttavern.com/forever/guides/raids/" target="_blank" rel="noopener">Warcraft Tavern</a> et <a class="wh" href="https://www.gamerfuzion.com/world-of-warcraft-forever-raids-december-9-barrow-deeps-hyjal-summit-onyxia-attunement/" target="_blank" rel="noopener">GamerFuzion</a> : raids et accès à Onyxia. <a class="wh" href="https://warcrafttavern.com/forever/news/hunter-nerfs-rogue-buffs-wow-forever-class-tuning-for-december-4-7" target="_blank" rel="noopener">Warcraft Tavern</a> : correctifs des 4 et 7 déc.'
+];
+
+function renderGuide(){
+  $("#news").innerHTML = `<h3>${NEWS.title}</h3>` + NEWS.rows.map(r => `<div class="row"><div class="what">${r[0]}</div><span class="tg2">${r[1]}</span></div>`).join("") + `<p class="ok">${NEWS.ok}</p>`;
+  const kv = rows => `<dl class="kv">` + rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}${r[2]?`<span class="alt">${r[2]}</span>`:""}</dd>`).join("") + `</dl>`;
+  $("#leaves").innerHTML = LEAVES.map((L, i) => {
+    const body = L.id === "check" ? checkHTML()
+      : L.id === "ench" ? `<p class="small mut">Tu es enchanteur : la formule t'indique où trouver la recette.</p><h3 style="margin-bottom:8px">Enchantements</h3>${kv(ENCH)}<h3 class="sub3">Consommables</h3>${kv(CONSO)}`
+      : L.id === "route" ? `<div id="route-body">${routeHTML()}</div>`
+      : L.id === "raids" ? raidsHTML()
+      : L.id === "t05" ? t05HTML() : L.h;
+    return `<details class="leaf"${i===0?" open":""}><summary><img src="${IC(L.icon)}" alt="" loading="lazy"><div class="st"><h3>${L.t}</h3><span>${L.s}</span></div></summary><div class="leafbody">${body}</div></details>`;
+  }).join("");
+  $("#sources").innerHTML = SOURCES.map(s => `<li>${s}</li>`).join("");
+  bindChecks(); bindList("t5", t05, "dr-t05", T05, "t5"); bindList("on", ony, "dr-ony", [{s:ONY}], "on");
+  document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () => {
+    const txt = b.parentElement.firstChild.textContent;
+    const done = () => toast("Macro copiée");
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, () => toast("Copie impossible : sélectionne le texte"));
+    else toast("Copie impossible : sélectionne le texte");
+  }));
+}
+
+/* ---------- ÉQUIPEMENT ----------
+   st : heal (puissance des soins), int, spi, sta, str, agi, crit, hit, mp5, arm ; fx : effets à part ; t0 : pièce T0 à améliorer ; h2 : arme à deux mains */
+const SLOTS = [
+  ["head","Tête"],["neck","Cou"],["shoulder","Épaules"],["back","Dos"],["chest","Torse"],["wrist","Poignets"],
+  ["hands","Mains"],["waist","Taille"],["legs","Jambes"],["feet","Pieds"],["weapon","Arme"],["offhand","Main gauche"],["relic","Idole"],
+  ["ring","Bagues"],["trinket","Bijoux"]
+];
+const ITEMS = [
+ {id:252561,s:"head",o:1,g:"job",rl:56,q:4,ic:"inv_helmet_32",n:"Couronne vivante",src:"Tu peux la fabriquer (Cuir 300). Patron sur les Warpwood Treants de Hache-Tripes Est.",st:{heal:73,int:18,spi:14,arm:152}},
+ {id:226786,s:"head",g:"t05",rl:58,q:4,ic:"inv_helmet_27",n:"Coiffure Cœur-Farouche",src:"T0.5, partie 4 : rends la Coiffe du Coeur-sauvage.",st:{heal:33,int:17,spi:16,sta:16,crit:1,arm:150}},
+ {id:16720,s:"head",t0:1,g:"scholo",rl:57,q:3,ic:"inv_helmet_27",n:"Coiffe du Coeur-sauvage",src:"Scholomance : Sombre Maître Gandling.",st:{heal:15,int:20,spi:20,sta:10,str:6,arm:141}},
+ {id:18723,s:"neck",o:1,g:"strat",rl:57,q:3,ic:"inv_jewelry_necklace_01",n:"Animated Chain Necklace",src:"Stratholme, côté mort-vivant : Ramstein the Gorger.",st:{heal:33,spi:7,sta:8}},
+ {id:13960,s:"neck",g:"scholo",rl:56,q:3,ic:"inv_misc_orb_03",n:"Heart of the Fiend",src:"Scholomance : Kirtonos le Héraut.",st:{heal:22,spi:10,sta:10}},
+ {id:14139,s:"shoulder",o:1,g:"hv",rl:56,q:3,ic:"inv_shoulder_02",n:"Epaulières en étoffe lunaire",src:"Couture, liées quand équipées : hôtel des ventes ou tailleur.",st:{heal:37,spi:11,sta:9,arm:65}},
+ {id:226785,s:"shoulder",g:"t05",rl:58,q:3,ic:"inv_shoulder_01",n:"Mantelet Cœur-Farouche",src:"T0.5, partie 3 : rends les Spallières du Coeur-sauvage.",st:{heal:22,int:13,spi:12,sta:12,arm:136}},
+ {id:16718,s:"shoulder",t0:1,g:"lbrs",rl:55,q:3,ic:"inv_shoulder_01",n:"Spallières du Coeur-sauvage",src:"Pic Rochenoire inférieur : Gizrul the Slavener.",st:{heal:20,int:18,spi:8,sta:9,arm:127}},
+ {id:18510,s:"back",o:1,g:"job",rl:57,q:4,ic:"inv_misc_cape_01",n:"Peau du Fauve",src:"Tu peux la fabriquer (Cuir 300). Patron dans la réserve de Knot Thimblejack (Hache-Tripes Nord).",st:{heal:42,int:10,sta:8,arm:48}},
+ {id:272413,s:"back",g:"rep",rl:60,q:3,ic:"inv_misc_cape_06",n:"Drapé de récupération",src:"75 Tarnished Undermine Real. Niveau 60.",st:{heal:31,sta:8,mp5:4,arm:46}},
+ {id:13346,s:"chest",o:1,g:"strat",rl:58,q:3,ic:"inv_chest_cloth_08",n:"Robes of the Exalted",src:"Stratholme, côté mort-vivant : Baron Vaillefendre.",st:{heal:40,int:8,spi:25,arm:89}},
+ {id:22272,s:"chest",g:"st",q:3,ic:"inv_chest_leather_08",n:"Forest's Embrace",src:"Quête de druide "+Q(9053,"Un meilleur ingrédient")+" (Temple englouti). Tu l'as peut-être déjà.",st:{heal:44,int:9,spi:8,mp5:6,arm:151}},
+ {id:226783,s:"chest",g:"t05",rl:58,q:4,ic:"inv_chest_plate06",n:"Étreinte Cœur-Farouche",src:"T0.5, partie 4 : rends le Gilet du Coeur-sauvage.",st:{heal:37,int:16,spi:15,sta:16,arm:185}},
+ {id:16706,s:"chest",t0:1,g:"ubrs",rl:58,q:3,ic:"inv_chest_plate06",n:"Gilet du Coeur-sauvage",src:"Pic Rochenoire supérieur : Général Drakkisath.",st:{heal:11,int:20,spi:20,sta:13,arm:176}},
+ {id:19595,s:"wrist",o:1,g:"rep",rl:60,q:4,ic:"inv_bracer_13",n:"Manchettes de dryade",src:"Goulet des Chanteguerres : Exalté avec les Sentinelles d'Aile-argent.",st:{heal:22,int:8,spi:7,sta:8,arm:44}},
+ {id:13208,s:"wrist",g:"lbrs",rl:56,q:3,ic:"inv_bracer_07",n:"Bleak Howler Armguards",src:"Pic Rochenoire inférieur : Gizrul the Slavener.",st:{heal:15,int:9,spi:14,arm:75}},
+ {id:226782,s:"wrist",g:"t05",rl:58,q:3,ic:"inv_bracer_09",n:"Manchettes Cœur-Farouche",src:"T0.5, partie 1 : rends les Brassards du Coeur-sauvage.",st:{heal:18,int:9,spi:11,sta:8,arm:79}},
+ {id:16714,s:"wrist",t0:1,g:"scholo",rl:52,q:3,ic:"inv_bracer_09",n:"Brassards du Coeur-sauvage",src:"Monstres de Scholomance ou de Stratholme. Liés quand équipés : aussi à l'hôtel des ventes.",st:{heal:9,int:15,str:5,arm:71}},
+ {id:226784,s:"hands",o:1,g:"t05",rl:58,q:4,ic:"inv_gauntlets_17",n:"Gantelets Cœur-Farouche",src:"T0.5, partie 2 : rends les Gants du Coeur-sauvage.",st:{heal:24,int:11,spi:18,sta:10,arm:108}},
+ {id:12554,s:"hands",g:"brd",rl:54,q:3,ic:"inv_gauntlets_32",n:"Hands of the Exalted Herald",src:"Profondeurs de Rochenoire : princesse Moira Barbe-de-bronze.",st:{heal:31,int:13,spi:12,arm:52}},
+ {id:16717,s:"hands",t0:1,g:"strat",rl:54,q:3,ic:"inv_gauntlets_17",n:"Gants du Coeur-sauvage",src:"Stratholme, côté écarlate : The Unforgiven. Liés quand équipés : aussi à l'hôtel des ventes.",st:{heal:11,int:9,spi:21,arm:105}},
+ {id:14553,s:"waist",o:1,g:"hv",rl:56,q:4,ic:"inv_belt_09",n:"Sash of Mercy",src:"Butin aléatoire dans le monde, lié quand équipé : hôtel des ventes.",st:{heal:53,spi:12,sta:14,arm:105}},
+ {id:19047,s:"waist",g:"hv",rl:53,q:3,ic:"inv_belt_09",n:"Sagesse des Grumegueules",src:"Couture, liée quand équipée : hôtel des ventes ou tailleur.",st:{heal:31,int:14,spi:9,arm:46}},
+ {id:226780,s:"waist",g:"t05",rl:58,q:3,ic:"inv_belt_15",n:"Corde Cœur-Farouche",src:"T0.5, partie 2 : rends la Ceinture du Coeur-sauvage.",st:{heal:20,int:13,spi:12,sta:12,mp5:2,arm:102}},
+ {id:16716,s:"waist",t0:1,g:"lbrs",rl:53,q:3,ic:"inv_belt_15",n:"Ceinture du Coeur-sauvage",src:"Monstres du Pic Rochenoire ou de Scholomance. Liée quand équipée : aussi à l'hôtel des ventes.",st:{heal:11,int:17,spi:10,sta:9,arm:93}},
+ {id:226787,s:"legs",o:1,g:"t05",rl:58,q:3,ic:"inv_pants_08",n:"Pantalon Cœur-Farouche",src:"T0.5, partie 3 : rends le Kilt du Coeur-sauvage.",st:{heal:31,int:16,spi:18,sta:15,arm:160}},
+ {id:16694,s:"legs",g:"strat",rl:56,q:3,ic:"inv_pants_08",n:"Pantalon de dévot",src:"Stratholme, côté mort-vivant : Baron Vaillefendre.",st:{heal:24,int:15,spi:23,sta:12,arm:76}},
+ {id:16719,s:"legs",t0:1,g:"strat",rl:56,q:3,ic:"inv_pants_08",n:"Kilt du Coeur-sauvage",src:"Stratholme, côté mort-vivant : Baron Vaillefendre.",st:{heal:24,int:14,spi:14,sta:14,str:12,arm:150}},
+ {id:226781,s:"feet",o:1,g:"t05",rl:58,q:4,ic:"inv_boots_08",n:"Sandales Cœur-Farouche",src:"T0.5, partie 3 : rends les Bottes du Coeur-sauvage.",st:{heal:20,int:13,spi:20,sta:11,mp5:2,arm:127}},
+ {id:13282,s:"feet",g:"lbrs",rl:54,q:3,ic:"inv_boots_05",n:"Ogreseer Tower Boots",src:"Pic Rochenoire inférieur : Spirestone Lord Magus.",st:{heal:26,int:13,spi:13,arm:58}},
+ {id:16715,s:"feet",t0:1,g:"lbrs",rl:54,q:3,ic:"inv_boots_08",n:"Bottes du Coeur-sauvage",src:"Pic Rochenoire inférieur : Mother Smolderweb.",st:{heal:11,int:9,spi:17,sta:10,arm:115}},
+ {id:13360,s:"weapon",o:1,g:"strat",rl:58,q:3,ic:"inv_weapon_shortblade_15",n:"Gift of the Elven Magi",src:"Stratholme, côté écarlate : Grand croisé Dathrohan / Balnazzar.",st:{heal:135,int:10,spi:7,sta:6},fx:"Dague à une main"},
+ {id:812,s:"weapon",h2:1,g:"hv",rl:49,q:4,ic:"inv_staff_29",n:"Bâton des bois luminescent",src:"L'option deux mains de Method. Butin aléatoire, lié quand équipé : hôtel des ventes.",st:{heal:150,int:29,spi:9,sta:15},fx:"Bâton à deux mains : pas de main gauche"},
+ {id:18491,s:"weapon",g:"dme",rl:57,q:3,ic:"inv_weapon_shortblade_21",n:"Lorespinner",src:"Quête "+Q(7488,"Le filet de Lethtendris")+" (Hache-Tripes Est), à rendre à Feathermoon.",st:{heal:124,int:6,spi:5,sta:5,mp5:3}},
+ {id:19312,s:"offhand",o:1,g:"rep",rl:55,q:4,ic:"inv_misc_flower_04",n:"Lei du Donneur de vie",src:"Vallée d'Alterac : Exalté avec la garde Foudrepique.",st:{heal:37,sta:11,mp5:5}},
+ {id:15805,s:"offhand",g:"scholo",q:3,ic:"inv_misc_flower_04",n:"Penelope's Rose",src:"Quête "+Q(5384,"Kirtonos le Héraut")+" (Eva Sarkhoff, devant la Scholomance), au choix.",st:{heal:22,int:11,spi:10}},
+ {id:279250,s:"relic",o:1,g:"job",rl:60,q:4,ic:"ability_druid_nourish",n:"Idole de rapidité",src:"Tu peux la fabriquer (Enchantement 300), mais la formule n'a pas encore de source connue. Liée quand équipée : hôtel des ventes.",st:{},fx:"Prompte guérison recharge 3 s plus vite"},
+ {id:272429,s:"relic",g:"rep",rl:60,q:3,ic:"inv_elemental_primal_life",n:"Idole de synthèse",src:"50 Tarnished Undermine Real. Niveau 60.",st:{},fx:"Chaque soin sur la durée présent sur la cible réduit de 1 s la recharge de Prompte guérison"},
+ {id:16058,s:"ring",o:1,g:"quest",rl:52,q:3,ic:"inv_jewelry_ring_19",n:"Fordring's Seal",src:"Quête "+Q(5944,"En rêves")+", fin de la chaîne de Tirion Fordring (Maleterres).",st:{heal:37,int:6,sta:5}},
+ {id:272407,s:"ring",o:1,g:"rep",rl:60,q:3,ic:"inv_jewelry_ring_60",n:"Bague de Lumière bénie",src:"75 Tarnished Undermine Real. Niveau 60.",st:{heal:31,spi:8,sta:10}},
+ {id:275740,s:"ring",g:"quest",q:3,ic:"inv_jewelry_ring_11",n:"Anneau des cycles de la nature",src:"Fin de la chaîne "+Q(90647,"Le bâton de la montagne")+".",st:{heal:20,spi:14},fx:"+9 points de vie toutes les 5 s"},
+ {id:13178,s:"ring",g:"lbrs",rl:55,q:3,ic:"inv_jewelry_ring_22",n:"Rosewine Circle",src:"Pic Rochenoire inférieur : Urok Doomhowl.",st:{heal:24,mp5:6}},
+ {id:275738,s:"ring",g:"quest",q:3,ic:"inv_jewelry_ring_16",n:"Babiole de Jereman",src:"Quête "+Q(99670,"Retournez voir Jereman")+".",st:{heal:15,int:11,spi:7}},
+ {id:272439,s:"trinket",o:1,g:"rep",rl:60,q:3,ic:"inv_misc_enggizmos_36",n:"Champ de sérénité",src:"125 Tarnished Undermine Real. Niveau 60.",st:{heal:21},fx:"Utiliser : +72 Esprit pendant 15 s (6 min)"},
+ {id:18470,s:"trinket",o:1,g:"dmw",q:3,ic:"inv_jewelry_talisman_10",n:"Royal Seal of Eldre'Thalas",src:"Livre "+Q(7506,"Le Rêve d'Emeraude…")+", tombé dans Hache-Tripes : rends-le à l'Ancien Shen'dralar (bibliothèque de Hache-Tripes Ouest).",st:{heal:22},fx:"+16 Esprit dans les forêts et les prairies"},
+ {id:272438,s:"trinket",g:"rep",rl:60,q:3,ic:"inv_misc_blizzcon09_graphicscard",n:"Analyseur de faiblesse",src:"125 Tarnished Undermine Real. Un seul bibelot de Terremine équipé à la fois.",st:{heal:18},fx:"Utiliser : +5 % de critique pendant 20 s ou jusqu'au prochain critique (6 min)"},
+ {id:18371,s:"trinket",g:"dmw",rl:56,q:3,ic:"inv_battery_02",n:"Mindtap Talisman",src:"Hache-Tripes Ouest : Magister Kalendris.",st:{mp5:6},fx:"Utiliser : 1 250 mana en 10 s, mais −60 Intelligence pendant 2 min (7 min)"}
+];
+const NOTES = {
+  head:"Ton métier te donne la meilleure pièce : la Couronne vivante.",
+  shoulder:"Les Cœur-Farouche (T0.5) s'obtiennent en améliorant les Coeur-sauvage (T0). Tout est dans le Guide, volet « Le Cœur-Farouche ».",
+  chest:"Les robes sont en tissu : dans Forever, porter un autre type d'armure ne coûte rien.",
+  weapon:"Deux possibilités : la dague avec une main gauche, ou le bâton seul. Le bâton prend la place de la main gauche sur ta fiche.",
+  ring:"Deux bagues : touche + sur deux d'entre elles.",
+  trinket:"Deux bijoux : touche + sur deux d'entre eux. Champ de sérénité et Analyseur de faiblesse ne se portent pas ensemble.",
+  offhand:"Exalté à Alterac prend du temps : la Rose de Penelope fait très bien la transition.",
+  relic:"Les deux idoles raccourcissent Prompte guérison."
+};
+const GROUPS = [
+ ["job","Tes métiers","","Ce que tu fabriques toi-même"],
+ ["hv","Hôtel des ventes","","Objets liés quand équipés : à acheter ou à faire fabriquer"],
+ ["st","Temple englouti","50-60","Marais des Chagrins · quête de druide"],
+ ["brd","Profondeurs de Rochenoire","52-60","Mont Rochenoire"],
+ ["dme","Hache-Tripes Est","52-60","Féralas"],
+ ["dmw","Hache-Tripes Ouest","54-60","Féralas"],
+ ["lbrs","Pic Rochenoire inférieur","54-60","Mont Rochenoire"],
+ ["ubrs","Pic Rochenoire supérieur","54-60","Mont Rochenoire · Sceau de l'ascension requis"],
+ ["scholo","Scholomance","54-60","Maleterres de l'Ouest, Caer Darrow"],
+ ["strat","Stratholme","54-60","Maleterres de l'Est"],
+ ["t05","Chaîne T0.5 : Cœur-Farouche","58-60","Deliana à Forgefer, puis tout le continent"],
+ ["quest","Quêtes","",""],
+ ["rep","Réputation et monnaie","","Alterac, Goulet des Chanteguerres et la monnaie Tarnished Undermine Real"]
+];
+const GNOTES = {
+ rep:"La Tarnished Undermine Real tombe des boss des donjons de fin de jeu (dès le niveau 55), une fois par jour pour chaque boss. Scholomance et Stratholme écarlate en rapportent le plus (environ 11 par heure). Elle se dépense chez Pix Xizzix, à Baie-du-Butin (28, 76). Ici, il en faut 375 pour tout prendre : Bague 75, Champ 125, Drapé 75, Idole 50, Analyseur 125. On ne peut pas en porter plus de 165 : dépense au fur et à mesure.",
+ strat:"Côté écarlate (entrée principale) : The Unforgiven et Dathrohan. Côté mort-vivant : Ramstein et le Baron, qui donne à lui seul les robes, le pantalon de dévot et le Kilt du Coeur-sauvage.",
+ lbrs:"Gizrul, Omokk, Urok, Mother Smolderweb et le seigneur-mage : cinq objets en un seul donjon.",
+ t05:"Les pièces sont liées à la chaîne : suis le volet « Le Cœur-Farouche » du Guide.",
+ job:"Sans le patron, tu peux aussi les acheter : elles sont liées quand équipées."
+};
+const KEYS = [
+ ["Hache-Tripes : clé en croissant","Sur Pusillin, dans Hache-Tripes Est (100 %). Fais l'Est en premier : la clé ouvre l'Ouest et le Nord."],
+ ["Pic Rochenoire supérieur : Sceau de l'ascension","Dans le Pic inférieur, récupère les gemmes d'Omokk, de Voone et de Wyrmthalak, et un sceau sans ornement sur les monstres. Vaelan, à l'intérieur, te donne la suite. Il faut ensuite forger le sceau au Wyrmbog (marécage d'Âprefange) en battant Emberstrife. Un seul joueur du groupe a besoin du sceau."],
+ ["Scholomance : clé squelette","Chaîne du commandant Ashlam Valorfist, au camp de Chillwind (Maleterres de l'Ouest), jusqu'à Araj l'Invocateur. Pas obligatoire si quelqu'un du groupe peut ouvrir la grille ou est déjà à l'intérieur."],
+ ["Stratholme : clé de la ville","Sur le magistrat Barthilas. Elle n'ouvre que l'entrée de service (côté mort-vivant)."]
+];
+let got = store.get("dr-got", {});
+const BYID = Object.fromEntries(ITEMS.map(x => [x.id, x]));
+const DOLL_L = [["head","Tête"],["neck","Cou"],["shoulder","Épaules"],["back","Dos"],["chest","Torse"],["wrist","Poignets"]];
+const DOLL_R = [["hands","Mains"],["waist","Taille"],["legs","Jambes"],["feet","Pieds"],["ring1","Bague"],["ring2","Bague"],["trinket1","Bijou"],["trinket2","Bijou"]];
+const DOLL_W = [["weapon","Arme"],["offhand","Main gauche"],["relic","Idole"]];
+const NSLOT = DOLL_L.length + DOLL_R.length + DOLL_W.length;
+let fiche = store.get("dr-fiche", {});
+for (const k in fiche) if (!BYID[fiche[k]]) delete fiche[k];
+
+const STATN = {heal:"soins",int:"Int",spi:"Esp",sta:"End",str:"For",agi:"Agi",crit:"Crit",hit:"Toucher",mp5:"mana/5 s",arm:"Armure"};
+const pct = v => String(+v.toFixed(1)).replace(".",",");
+function chips(it){
+  const st = it.st, out = [];
+  if (it.rl) out.push(`<span class="chip lv${it.rl > LV ? " far" : ""}">Niv. ${it.rl}${it.rl > LV ? " · dans " + (it.rl - LV) + " niv." : ""}</span>`);
+  if (got[it.id]) out.push(`<span class="chip ok">Obtenu</span>`);
+  if (st.heal) out.push(`<span class="chip k">+${st.heal} soins</span>`);
+  for (const k of ["int","spi","sta","str","agi"]) if (st[k]) out.push(`<span class="chip${k==="int"||k==="spi"?" k":""}">+${st[k]} ${STATN[k]}</span>`);
+  for (const k of ["crit","hit"]) if (st[k]) out.push(`<span class="chip">+${pct(st[k])} % ${STATN[k]}</span>`);
+  if (st.mp5) out.push(`<span class="chip k">+${st.mp5} ${STATN.mp5}</span>`);
+  return `<div class="chips">${out.join("")}</div>` + (it.fx ? `<div class="fx">${it.fx}</div>` : "");
+}
+const SLOTN = Object.fromEntries(SLOTS);
+
+function renderFarm(){
+  let h = `<p class="mut small">Où aller chercher chaque objet. Coche ce que tu as déjà : la liste Pré-BiS le montrera aussi.</p>`;
+  h += `<details class="keys"><summary style="cursor:pointer;list-style:none"><h3 style="display:inline">Clés à obtenir</h3> <span class="small mut">· toucher pour ouvrir</span></summary>` + KEYS.map(k => `<div class="k"><b>${k[0]}</b>${k[1]}</div>`).join("") + `</details>`;
+  for (const [g, name, lv, where] of GROUPS){
+    const list = ITEMS.filter(x => x.g === g); if (!list.length) continue;
+    const n = list.filter(x => got[x.id]).length;
+    const min = lv ? parseInt(lv) : 0, max = lv ? parseInt(lv.split("-")[1]) : 0;
+    const badge = !min ? "" : LV < min ? `<span class="when">au niveau ${min}</span>` : LV <= max ? `<span class="now">à ton niveau</span>` : "";
+    h += `<div class="farm${min && LV < min ? " far" : ""}"><h3><span>${name}${badge}</span><small>${lv?"Niv. "+lv+" · ":""}${n}/${list.length}</small></h3>${where?`<div class="where">${where}</div>`:""}`;
+    for (const it of list){
+      h += `<div class="fr${got[it.id]?" done":""}"><img src="${IC(it.ic)}" alt="" loading="lazy"><div class="nm2">${I(it.id, esc(it.n), it.q)}<span>${SLOTN[it.s]}${it.o?" · optimal":it.t0?" · T0 à améliorer":""}${it.rl?" · niv. "+it.rl:""}</span></div>
+        <label><input type="checkbox" data-got="${it.id}"${got[it.id]?" checked":""}>Obtenu</label></div>`;
+    }
+    if (GNOTES[g]) h += `<div class="note" style="margin-bottom:0">${GNOTES[g]}</div>`;
+    h += `</div>`;
+  }
+  $("#g-farm").innerHTML = h;
+  $("#g-farm").querySelectorAll("input[data-got]").forEach(c => c.addEventListener("change", () => {
+    const id = +c.dataset.got; if (c.checked) got[id] = 1; else delete got[id];
+    store.set("dr-got", got); renderFarm(); renderList();
+  }));
+}
+function slotOf(id){ for (const k in fiche) if (fiche[k] === id) return k; return null; }
+
+function renderProg(){
+  const best = ITEMS.filter(x => x.o), n = best.filter(x => got[x.id]).length;
+  $("#prog").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline"><span>Pré-BiS optimal obtenu</span><b>${n} / ${best.length}</b></div><div class="bar"><i style="width:${Math.round(100*n/best.length)}%"></i></div>`;
+}
+function renderList(){
+  renderProg();
+  let h = `<div class="btnrow"><button class="btn prim" id="fillbest">Mettre tout le pré-BiS optimal</button><button class="btn" id="clearall">Vider la fiche</button></div>`;
+  for (const [s, label] of SLOTS){
+    const list = ITEMS.filter(x => x.s === s);
+    h += `<div class="slot" id="slot-${s}"><h3>${label}</h3>`;
+    for (const it of list){
+      const on = !!slotOf(it.id);
+      const tag = it.o ? `<span class="tag o">Optimal</span>` : it.h2 ? `<span class="tag o2">Option deux mains</span>` : it.t0 ? `<span class="tag t0">T0 à améliorer</span>` : `<span class="tag a">Alternative</span>`;
+      h += `<div class="it${it.o?" best":""}"><img class="ico q${it.q}" src="${IC(it.ic)}" alt="" loading="lazy">
+        <div class="bd"><div class="nm">${I(it.id, esc(it.n), it.q)}${tag}</div>
+        <div class="src">${it.src}</div>${chips(it)}</div>
+        <button class="add" data-id="${it.id}" aria-pressed="${on}" aria-label="${on?"Retirer de":"Ajouter à"} la fiche : ${esc(it.n)}">${on?"✓":"+"}</button></div>`;
+    }
+    if (NOTES[s]) h += `<div class="note">${NOTES[s]}</div>`;
+    h += `</div>`;
+  }
+  $("#g-list").innerHTML = h;
+  $("#g-list").querySelectorAll(".add").forEach(b => b.addEventListener("click", () => toggle(+b.dataset.id)));
+  $("#fillbest").addEventListener("click", () => {
+    fiche = {}; const rings = [], trk = [];
+    for (const it of ITEMS) if (it.o){
+      if (it.s === "ring") rings.push(it.id); else if (it.s === "trinket") trk.push(it.id); else fiche[it.s] = it.id;
+    }
+    [fiche.ring1, fiche.ring2] = rings; [fiche.trinket1, fiche.trinket2] = trk;
+    save(); toast("Pré-BiS optimal ajouté à ta fiche");
+  });
+  $("#clearall").addEventListener("click", () => { fiche = {}; save(); toast("Fiche vidée"); });
+}
+const TERREMINE = [272439, 272438];
+function toggle(id){
+  const it = BYID[id], cur = slotOf(id);
+  if (cur){ delete fiche[cur]; save(); toast("Retiré : " + it.n); return; }
+  let note = "";
+  if (it.s === "ring" || it.s === "trinket"){
+    const a = it.s + "1", b = it.s + "2";
+    if (TERREMINE.includes(id)) for (const k of [a, b]) if (TERREMINE.includes(fiche[k])){ note = "Un seul bibelot de Terremine : remplace " + BYID[fiche[k]].n; delete fiche[k]; }
+    if (!fiche[a]) fiche[a] = id;
+    else if (!fiche[b]) fiche[b] = id;
+    else { note = "Remplace " + BYID[fiche[b]].n; fiche[b] = id; }
+  } else {
+    const old = fiche[it.s]; fiche[it.s] = id;
+    if (old) note = "Remplace " + BYID[old].n;
+    // bâton à deux mains : pas de main gauche
+    if (it.h2 && fiche.offhand){ note = "Bâton à deux mains : main gauche retirée"; delete fiche.offhand; }
+    if (it.s === "offhand" && fiche.weapon && BYID[fiche.weapon].h2){ note = "Main gauche : le bâton est retiré"; delete fiche.weapon; }
+  }
+  save(); toast(note || "Ajouté à ta fiche");
+}
+function save(){ store.set("dr-fiche", fiche); renderList(); renderDoll(); }
+
+const BEST_HEAL = ITEMS.filter(x => x.o).reduce((a, x) => a + (x.st.heal || 0), 0);
+function totals(){
+  const t = {heal:0,int:0,spi:0,sta:0,str:0,agi:0,crit:0,hit:0,mp5:0,arm:0}, fx = [];
+  let five = 0;
+  for (const k in fiche){ const it = BYID[fiche[k]]; for (const s in it.st) t[s] += it.st[s]; if (it.fx && it.s !== "weapon") fx.push(`<b>${esc(it.n)}</b> : ${it.fx}`); if (it.g === "t05") five++; }
+  if (five >= 2) fx.push(`<b>Cœur-Farouche (${five} pièces)</b> : l'ensemble a des bonus à plusieurs paliers. Leur détail s'affiche sur la fiche Wowhead de chaque pièce.`);
+  return {t, fx};
+}
+function dollSlot([k, label]){
+  const id = fiche[k], it = id && BYID[id];
+  if (!it) return `<button class="ds empty" data-k="${k}"><span class="ico"></span><span class="t">${label}<em>${k === "offhand" && fiche.weapon && BYID[fiche.weapon].h2 ? "bâton à 2 mains" : "vide"}</em></span></button>`;
+  return `<button class="ds" data-k="${k}"><img class="ico q${it.q}" src="${IC(it.ic)}" alt=""><span class="t" style="color:var(--q${it.q})">${esc(it.n)}</span></button>`;
+}
+function ring(v){
+  const p = Math.min(v / BEST_HEAL, 1), r = 52, c = 2 * Math.PI * r * 0.75;
+  return `<svg class="gauge" viewBox="0 0 140 130" role="img" aria-label="Puissance des soins : ${v} sur ${BEST_HEAL}">
+    <g transform="rotate(135 70 70)"><circle cx="70" cy="70" r="${r}" fill="none" stroke="#ffffff1a" stroke-width="11" stroke-dasharray="${c} 999" stroke-linecap="round"/>
+    <circle cx="70" cy="70" r="${r}" fill="none" stroke="${p >= 1 ? "#D6F5BC" : "#9BDB6B"}" stroke-width="11" stroke-dasharray="${c*p} 999" stroke-linecap="round"/></g>
+    <text x="70" y="72" text-anchor="middle" class="lbl">+${v}</text>
+    <text x="70" y="92" text-anchor="middle" class="lb2">soins en plus</text></svg>`;
+}
+function renderDoll(){
+  const n = Object.keys(fiche).length;
+  $("#cnt").textContent = n + "/" + NSLOT;
+  const {t, fx} = totals();
+  let h = `<div class="doll"><div class="col l">${DOLL_L.map(dollSlot).join("")}</div>
+    <div class="center">${ring(t.heal)}<div class="gnote">Tout le pré-BiS optimal donne +${BEST_HEAL}.</div></div>
+    <div class="col r">${DOLL_R.map(dollSlot).join("")}</div></div>
+    <div class="weap">${DOLL_W.map(dollSlot).join("")}</div>
+    <div class="statbox"><h3 style="margin-bottom:10px">Ce que t'apporte ta fiche</h3><div class="statgrid">
+      <div class="sv hl"><b>+${t.heal}</b><span>Puiss. des soins</span></div>
+      <div class="sv"><b>${t.int}</b><span>Intelligence</span></div>
+      <div class="sv"><b>${t.spi}</b><span>Esprit</span></div>
+      <div class="sv"><b>${t.mp5}</b><span>Mana / 5 s</span></div>
+      <div class="sv"><b>${pct(t.crit)} %</b><span>Critique (bonus)</span></div>
+      <div class="sv"><b>${t.sta}</b><span>Endurance</span></div>
+    </div>
+    <p class="small mut" style="margin:10px 0 0">Bonus des objets seulement, sans les enchantements ni ton personnage. Armure : ${t.arm}.</p>
+    ${fx.length?`<ul class="fxl">${fx.map(f=>`<li>${f}</li>`).join("")}</ul>`:""}</div>`;
+  if (!n) h = `<div class="note">Ta fiche est vide. Ajoute des objets avec <b>+</b> dans la liste Pré-BiS, ou remplis-la d'un coup.</div><div class="btnrow"><button class="btn prim" id="fill2">Mettre tout le pré-BiS optimal</button></div>` + h;
+  $("#g-doll").innerHTML = h;
+  const f2 = $("#fill2"); if (f2) f2.addEventListener("click", () => $("#fillbest").click());
+  $("#g-doll").querySelectorAll(".ds").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.k, id = fiche[k];
+    if (!id){ const s = k.replace(/[12]$/, ""); seg("list"); const el = $("#slot-" + s); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); return; }
+    const it = BYID[id];
+    openSheet(`<div class="hd"><img src="${IC(it.ic)}" alt=""><div><div class="nm" style="font-weight:700">${I(it.id, esc(it.n), it.q)}</div><div class="small mut">${it.src}</div></div><button class="x" aria-label="Fermer">×</button></div>
+      ${chips(it)}<div class="btnrow" style="margin-top:14px"><a class="btn prim" style="text-decoration:none" href="${WH}item=${it.id}" target="_blank" rel="noopener">Voir sur Wowhead</a><button class="btn" id="rm">Retirer de la fiche</button></div>`);
+    $("#rm").addEventListener("click", () => { delete fiche[k]; save(); closeSheet(); toast("Retiré : " + it.n); });
+  }));
+}
+function seg(v){
+  for (const k of ["list","farm","doll"]){ $("#seg-"+k).setAttribute("aria-selected", v === k); $("#g-"+k).hidden = v !== k; }
+  store.set("dr-seg", v);
+}
+
+/* ---------- TALENTS ---------- */
+// [ligne, colonne, nom, icône, rang max, description au rang max (textes Zockify)]
+const TDEF = {
+ res:{n:"Restauration", pre:[[[2,1],[5,1]],[[4,3],[6,3]],[[5,2],[7,2]]], t:{
+  nf:[1,2,"Focalisation de la nature","spell_nature_healingwavegreater",5,"Tes sorts des arcanes et de nature ont 70 % de chances de ne pas perdre de temps d'incantation quand on te frappe."],
+  cf:[1,3,"Cœur de fauve","spell_holy_blessingofagility",5,"+10 % d'Intelligence. En ours, +20 % d'Endurance ; en félin, +10 % de Force.",[2,"+4 % d'Intelligence (2 points sur 5)."]],
+  na:[2,1,"Naturaliste","spell_nature_healingtouch",5,"Toucher guérisseur et Croissance sauvage se lancent 0,5 s plus vite, et tous tes dégâts augmentent de 10 %."],
+  re:[2,2,"Renvoi","spell_frost_windwalkon",3,"50 % de ta récupération de mana continue pendant que tu lances des sorts."],
+  cn:[2,3,"Changeforme naturel","spell_nature_wispsplode",3,"Tes changements de forme coûtent 30 % de mana en moins."],
+  di:[3,2,"Discrétion","ability_eyeoftheowl",3,"Tes sorts de nature et des arcanes génèrent 30 % de menace en moins."],
+  dn:[3,3,"Don de la Nature","spell_nature_protectionformnature",5,"Tous tes soins sont 10 % plus efficaces.",[3,"Tous tes soins sont 6 % plus efficaces (3 points sur 5)."]],
+  fl:[3,4,"Floraison","inv_misc_herb_felblossom",1,"Quand Récupération ou Rétablissement va jusqu'au bout, la cible reçoit un soin égal à 100 % de ton Esprit (50 % s'il est dissipé)."],
+  te:[4,2,"Tranquillité de l'esprit","spell_holy_elunesgrace",5,"Toucher guérisseur et Tranquillité coûtent 10 % de mana en moins."],
+  ra:[4,3,"Récupération améliorée","spell_nature_rejuvenation",3,"Récupération soigne 15 % de plus."],
+  pg:[4,4,"Prompte guérison","inv_relics_idolofrejuvenation",1,"Soin instantané sur une cible qui a ta Récupération ou ton Rétablissement : elle reçoit d'un coup tout le soin sur la durée. 15 s de recharge."],
+  rn:[5,1,"Rapidité de la nature","spell_nature_ravenform",1,"Ton prochain sort de nature devient instantané. 3 min de recharge. Avec Toucher guérisseur : ton bouton d'urgence."],
+  ev:[5,2,"Esprit vif","spell_nature_giftofthewaterspirit",3,"+15 % d'Esprit."],
+  tq:[5,4,"Tranquillité améliorée","spell_nature_tranquility",2,"Tranquillité ne génère plus de menace et recharge 60 % plus vite."],
+  rb:[6,3,"Rétablissement amélioré","spell_nature_resistnature",5,"+50 % de chances de critique pour Rétablissement."],
+  cs:[7,2,"Croissance sauvage","ability_druid_flourish",1,"3 s d'incantation : soigne la cible et les membres de son groupe proches pendant 7 s, beaucoup au début. 6 s de recharge."]
+ }},
+ bal:{n:"Équilibre", pre:[[[2,3],[3,3]],[[2,2],[4,2]]], t:{
+  cst:[1,2,"Colère stellaire","spell_nature_abolishmagic",5,"Colère et Feu stellaire se lancent 0,5 s plus vite, et Colère coûte 50 % de mana en moins.",[4,"Colère et Feu stellaire 0,4 s plus rapides, Colère 40 % moins chère (4 points sur 5)."]],
+  ge:[1,3,"Genèse","spell_arcane_arcane03",5,"+10 % aux dégâts et aux soins sur la durée : Récupération, Rétablissement, Croissance sauvage, Tranquillité."],
+  lu:[2,1,"Lueur de la lune","spell_nature_sentinal",3,"Tes sorts de dégâts coûtent 25 % de mana en moins."],
+  le:[2,2,"Lune et étoiles","spell_nature_starfall",2,"Éclat lunaire +10 % de dégâts et de critique, et Feu stellaire n'est plus retardé quand on te frappe."],
+  mj:[2,3,"Majesté de la nature","inv_staff_01",2,"+4 % de critique pour tes sorts et tes attaques : tes soins aussi."],
+  al:[2,4,"Allonge de la Nature","spell_nature_naturetouchgrow",2,"+20 % de portée pour tes sorts d'Équilibre offensifs, +4 % de chances de toucher."],
+  sa:[3,1,"Sarments améliorés","spell_nature_stranglevines",3,"Sarments fait 75 % de dégâts en plus et la cible encaisse 75 % de plus avant d'être libérée.",[2,"Sarments +50 % de dégâts et plus solide (2 points sur 3)."]],
+  sp:[3,3,"Splendeur de la nature","spell_nature_natureresistancetotem",1,"Récupération et Éclat lunaire durent 3 s de plus, Rétablissement 6 s, Essaim d'insectes 2 s."],
+  es:[4,1,"Essaim d'insectes","spell_nature_insectswarm",1,"Des insectes assaillent l'ennemi : −2 % de chances de toucher et des dégâts de nature pendant 12 s."],
+  ve:[4,2,"Vengeance","spell_nature_purge",5,"Les critiques de tes sorts des arcanes et de nature font 100 % de dégâts en plus."],
+  fs:[4,3,"Feu stellaire amélioré","spell_arcane_starfire",2,"Feu stellaire a 15 % de chances d'étourdir 3 s."],
+  la:[5,1,"Lacis","inv_misc_herb_15",2,"Sarments peut toucher 2 cibles de plus."],
+  gn:[5,2,"Grâce de la nature","spell_nature_naturesblessing",1,"Après un critique non périodique, tes sorts et ton temps global sont 10 % plus rapides pendant 3 s. Le cœur de NGRG."],
+  ec:[5,3,"Éclipse","ability_druid_eclipse",3,"Colère +20 % de critique, et chaque Colère accélère tes 2 prochains Feux stellaires."],
+  er:[6,2,"État de rêve","ability_druid_dreamstate",5,"Quand tu lances Innervation sur quelqu'un d'autre, tu en profites aussi à 100 %."],
+  se:[7,2,"Forme de sélénien","spell_nature_forceofnature",1,"Forme de dégâts : +10 % aux arcanes et à la nature, critique pour le raid. Empêche de soigner."]
+ }},
+ fer:{n:"Combat farouche", pre:[[[3,2],[4,2]],[[3,4],[4,4]],[[4,1],[6,1]],[[5,2],[7,2]],[[4,3],[7,3]]], t:{
+  fe:[1,2,"Férocité","ability_hunter_pet_hyena",5,"Tes techniques de félin et d'ours coûtent 5 points de moins."],
+  fu:[1,3,"Fureur","spell_holy_blessingofstamina",5,"Rage en passant en ours, énergie gardée en félin."],
+  cl:[2,1,"Célérité farouche","spell_nature_spiritwolf",2,"+30 % de vitesse et +4 % d'esquive en félin."],
+  ifr:[2,2,"Instinct farouche","ability_ambush",3,"Balayage plus fort, rôder plus discret."],
+  ib:[2,3,"Impact brutal","ability_druid_bash",2,"Sonner et Traquenard étourdissent plus longtemps."],
+  pe:[2,4,"Peau épaisse","inv_misc_pelt_bear_03",3,"Plus d'armure en forme animale."],
+  at:[3,1,"Attaques lacérantes","spell_shadow_vampiricaura",3,"Lambeau et Lacérer coûtent moins cher."],
+  fsv:[3,2,"Furie sauvage","ability_druid_ravage",2,"+10 % de dégâts pour tes techniques de félin."],
+  ch:[3,3,"Charge farouche","ability_hunter_pet_bear",1,"Charge en ours, ou bond derrière la cible en félin."],
+  ga:[3,4,"Griffes aiguisées","inv_misc_monsterclaw_04",2,"+6 % de critique en forme animale."],
+  fp:[4,1,"Frappes de prédateur","ability_hunter_pet_cat",3,"Plus de puissance d'attaque en forme animale."],
+  lc:[4,2,"Lacérer","ability_druid_lacerate",1,"Saignement cumulable qui génère beaucoup de menace."],
+  dp:[4,3,"Discipline prédatrice","spell_druid_savagery",1,"Morsure féroce ne consomme plus l'énergie en trop."],
+  fsg:[4,4,"Frénésie sanglante","ability_ghoulfrenzy",2,"Rage ou points de combo en plus sur les critiques."],
+  cm:[5,2,"Chef de la meute","spell_nature_unyeildingstamina",1,"+3 % de critique physique pour le raid en forme animale."],
+  in:[5,4,"Instinct naturel","ability_druid_predatoryinstincts",2,"Critiques de mêlée plus forts, et soins +25 % de ton Intelligence."],
+  pd:[6,1,"Pourfendre et déchirer","ability_druid_primalagression",5,"+15 % de dégâts sur les cibles qui saignent."],
+  rc:[6,4,"Réaction naturelle","ability_bullrush",5,"+10 % d'esquive, et de la rage à chaque esquive."],
+  mp:[7,2,"Morsure primordiale","ability_racial_cannibalize",1,"Morsure d'ours qui génère beaucoup de menace."],
+  pf:[7,3,"Puissance fluctuante","spell_druid_displacement",1,"Convertit de la mana en énergie de félin."]
+ }}
+};
+// les deux spés : points par talent
+const SPECS = [
+ {id:"ngrg", n:"Spé 1 · NGRG", pts:"21 / 0 / 30", who:"MMARKERS (Talents Forever)", note:"Pour monter, farmer et soigner les donjons. Grâce de la nature et Rétablissement amélioré font de Rétablissement ton sort principal.",
+  p:{bal:{cst:4,ge:5,lu:3,le:2,mj:2,al:2,sp:1,es:1,gn:1}, res:{cf:5,na:5,re:3,dn:3,fl:1,ra:3,pg:1,rn:1,ev:3,rb:5}, fer:{}}},
+ {id:"heal", n:"Spé 2 · Full heal", pts:"16 / 0 / 35", who:"DoubleZug (Mobalytics, variante Insect Swarm)", note:"Pour les raids et les donjons difficiles : Croissance sauvage, Don de la Nature complet, et Essaim d'insectes pour affaiblir le boss.",
+  p:{bal:{ge:5,lu:3,mj:2,al:2,sa:2,sp:1,es:1}, res:{nf:5,cf:2,na:5,re:3,dn:5,fl:1,ra:3,pg:1,rn:1,ev:3,rb:5,cs:1}, fer:{}}}
+];
+let spec = store.get("dr-spec", "ngrg");
+// une branche courbe comme une liane, avec deux petites feuilles
+function vine(x1, y1, x2, y2){
+  const ym = (y1 + y2) / 2;
+  return `M${x1} ${y1}C${x1} ${ym} ${x2} ${ym} ${x2} ${y2}`;
+}
+function leaf(x, y, a){
+  return `<path class="lf" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a})" d="M0 0C6 -7 16 -7 22 0C16 7 6 7 0 0Z"/>`;
+}
+function treeHTML(key, pts){
+  const def = TDEF[key], X = c => (c - .5) * 100, Y = r => (r - .5) * 100, H = 38;
+  const all = Object.entries(def.t).map(([k, x]) => ({k, r:x[0], c:x[1], n:x[2], ic:x[3], max:x[4], d:x[5], part:x[6], p:pts[k] || 0}));
+  const taken = all.filter(x => x.p);
+  let paths = "", leaves = "";
+  taken.forEach(ch => {
+    const prev = taken.filter(p => p.r < ch.r);
+    if (!prev.length) return;
+    const tier = Math.max(...prev.map(p => p.r));
+    const par = prev.filter(p => p.r === tier).sort((a, b) => Math.abs(a.c - ch.c) - Math.abs(b.c - ch.c) || Math.abs(a.c - 2.5) - Math.abs(b.c - 2.5))[0];
+    const x1 = X(par.c), y1 = Y(par.r) + H, x2 = X(ch.c), y2 = Y(ch.r) - H;
+    paths += vine(x1, y1, x2, y2);
+    // une feuille à mi-chemin, tournée vers l'extérieur
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, side = (ch.c + par.c) / 2 >= 2.5 ? 1 : -1;
+    leaves += leaf(mx, my, side > 0 ? -35 : 215);
+  });
+  const pre = (def.pre || []).map(([a, b]) => `M${X(a[1])} ${Y(a[0]) + H}L${X(b[1])} ${Y(b[0]) - H}`).join("");
+  let tiers = "";
+  for (let r = 1; r < 7; r++) tiers += `<line class="tier" x1="8" x2="392" y1="${r * 100}" y2="${r * 100}"/>`;
+  const svg = `<svg viewBox="0 0 400 700" aria-hidden="true">${tiers}${pre ? `<path class="pre" d="${pre}"/>` : ""}${paths ? `<path class="glow" d="${paths}"/><path class="br" d="${paths}"/>${leaves}` : ""}</svg>`;
+  const btns = all.map(x => {
+    const cls = x.p ? (x.p === x.max ? "on full" : "on") : "";
+    return `<button class="tal ${cls}" style="left:${(x.c - .5) * 25}%;top:${(x.r - .5) / 7 * 100}%" data-t="${key}-${x.k}" aria-label="${esc(x.n)} ${x.p}/${x.max}"><img src="${IC(x.ic)}" alt="" loading="lazy"><span class="rk">${x.p}/${x.max}</span></button>`;
+  }).join("");
+  const sum = taken.reduce((a, x) => a + x.p, 0);
+  // la liste des talents pris, avec leur effet, sous l'arbre
+  const list = taken.length ? `<div class="tlist">` + taken.map(x => `<div class="tl"><img src="${IC(x.ic)}" alt=""><div><b>${esc(x.n)}</b> <span class="tr">${x.p}/${x.max}</span><p>${x.part && x.p === x.part[0] ? x.part[1] : x.d}</p></div></div>`).join("") + `</div>` : "";
+  return {sum, html:`<div class="tg">${svg}${btns}</div>`, list};
+}
+function renderTalents(){
+  const S = SPECS.find(s => s.id === spec) || SPECS[0];
+  let h = `<div class="seg" role="tablist" style="position:static;box-shadow:none">` + SPECS.map(s => `<button role="tab" data-spec="${s.id}" aria-selected="${s.id === S.id}">${s.n}</button>`).join("") + `</div>`;
+  h += `<h2 style="margin-top:6px">Talents · ${S.pts}</h2><p class="mut small">${S.note} Build de ${S.who}. Touche un talent pour lire ce qu'il fait.</p>`;
+  for (const key of ["res","bal","fer"]){
+    const {sum, html, list} = treeHTML(key, S.p[key]);
+    h += sum >= 10
+      ? `<div class="tree"><h3>${TDEF[key].n}<b>${sum}</b></h3>${html}${list}</div>`
+      : `<details class="tree"><summary><h3>${TDEF[key].n}<b>${sum}</b></h3><span>Aucun point dans cette spé. Touche pour voir l'arbre.</span></summary>${html}</details>`;
+  }
+  h += `<div class="note">Les pointillés montrent les talents qu'il faut avoir pour en débloquer un autre. Sous chaque arbre, ce que font les talents pris, à leur rang dans la spé.</div>`;
+  h += `<details class="leaf"><summary><div class="st"><h3>Talents d'héritage</h3><span>Les points de compte</span></div></summary><div class="leafbody"><p>${Sp(1225503,"Économie des composants")} : tes sorts n'ont plus besoin de composants, donc plus de Graine de bois de fer pour ${Sp(20748,"Renaissance")} ni de Ronceterre sauvage pour ${Sp(21850,"Don du fauve")}.</p><p>${Sp(1225499,"Gourmand")} : les bonus de nourriture durent deux fois plus longtemps.</p><p>${Sp(1225502,"Permanence")} : tes bonus de groupe durent deux fois plus longtemps.</p></div></details>`;
+  $("#trees").innerHTML = h;
+  $("#trees").querySelectorAll("[data-spec]").forEach(b => b.addEventListener("click", () => { spec = b.dataset.spec; store.set("dr-spec", spec); renderTalents(); }));
+  $("#trees").querySelectorAll(".tal").forEach(b => b.addEventListener("click", () => {
+    const [key, k] = b.dataset.t.split("-"), x = TDEF[key].t[k], p = S.p[key][k] || 0;
+    const d = x[6] && p === x[6][0] ? x[6][1] : x[5];
+    openSheet(`<div class="hd"><img src="${IC(x[3])}" alt=""><div><h3>${esc(x[2])}</h3><div class="small mut">${TDEF[key].n} · ${p}/${x[4]} ${p ? "dans " + S.n.split(" · ")[0] : "non pris"}</div></div><button class="x" aria-label="Fermer">×</button></div><p>${d}</p>`);
+  }));
+}
+const Sp = S;
+
+/* ---------- feuille du bas ---------- */
+function openSheet(html){
+  const sh = $("#sheet"); sh.innerHTML = html; $("#sheetbg").style.display = "block";
+  requestAnimationFrame(() => sh.classList.add("on"));
+  const x = sh.querySelector(".x"); if (x){ x.addEventListener("click", closeSheet); x.focus(); }
+}
+function closeSheet(){ $("#sheet").classList.remove("on"); $("#sheetbg").style.display = "none"; }
+$("#sheetbg").addEventListener("click", closeSheet);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+
+/* ---------- mon druide (données Blizzard) ---------- */
+const QCOL = {POOR:0, COMMON:1, UNCOMMON:2, RARE:3, EPIC:4, LEGENDARY:5};
+let me = store.get("dr-me", null);          // {nom, region}
+let meData = store.get("dr-me-data", null); // dernière réponse
+function meForm(err){
+  return `<h2>Mon druide</h2>${err ? `<div class="note" style="color:#f3c2ad">${err}</div>` : ""}
+  <p class="mut small">Ton personnage, tel que Blizzard le voit : équipement porté, statistiques et image. Il se met à jour quand tu te déconnectes du jeu.</p>
+  <div class="me-form"><label for="me-nom">Nom complet du personnage (prénom et nom)</label><input id="me-nom" autocomplete="off" placeholder="ex. Malfurion Stormrage" value="${me ? esc(me.nomAff || "") : ""}">
+  <label for="me-rg">Région</label><select id="me-rg"><option value="eu">Europe</option><option value="us">Amérique</option></select>
+  <div class="btnrow" style="margin-top:14px"><button class="btn prim" id="me-go">Afficher mon druide</button></div></div>`;
+}
+function fmtDate(ts){ try{ return new Date(ts).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}); }catch(e){ return ""; } }
+const PD_L = ["HEAD","NECK","SHOULDER","BACK","CHEST","WRIST","SHIRT","TABARD"];
+const PD_R = ["HANDS","WAIST","LEGS","FEET","FINGER_1","FINGER_2","TRINKET_1","TRINKET_2"];
+const PD_B = ["MAIN_HAND","OFF_HAND","RANGED"];
+const SLOTFR = {HEAD:"Tête",NECK:"Cou",SHOULDER:"Épaules",BACK:"Dos",CHEST:"Torse",SHIRT:"Chemise",TABARD:"Tabard",WRIST:"Poignets",HANDS:"Mains",WAIST:"Taille",LEGS:"Jambes",FEET:"Pieds",FINGER_1:"Bague",FINGER_2:"Bague",TRINKET_1:"Bijou",TRINKET_2:"Bijou",MAIN_HAND:"Arme",OFF_HAND:"Main gauche",RANGED:"Idole"};
+const ICONS = store.get("dr-icons", {});
+for (const it of ITEMS) ICONS[it.id] = it.ic;
+async function fillIcons(ids){
+  const need = [...new Set(ids)].filter(id => !ICONS[id]);
+  await Promise.all(need.map(async id => {
+    try{ const j = await fetch(`https://nether.wowhead.com/forever/fr/tooltip/item/${id}`).then(r => r.json()); if (j.icon) ICONS[id] = j.icon; }catch(e){}
+  }));
+  if (need.length) store.set("dr-icons", ICONS);
+  document.querySelectorAll(".sl[data-id]").forEach(b => { const ic = ICONS[b.dataset.id]; if (ic) b.style.backgroundImage = `url(${IC(ic).replace("/medium/","/large/")})`; });
+}
+const SPIN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>`;
+const PEN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>`;
+function meView(d, note){
+  const img = d.images && (d.images["main-raw"] || d.images.main || d.images.inset || d.images.avatar);
+  const by = {}; for (const i of (d.equipement || [])) if (i.emplacement) by[i.emplacement] = i;
+  const preb = new Set(ITEMS.filter(x => !x.t0).map(x => x.id));
+  const slot = k => {
+    const i = by[k];
+    if (!i || !i.id) return (k === "SHIRT" || k === "TABARD") ? "" : `<span class="sl empty" title="${SLOTFR[k]} : vide"></span>`;
+    const q = QCOL[i.qualite] ?? 1, ic = ICONS[i.id];
+    return `<button class="sl q${q}" data-id="${i.id}" aria-label="${esc(SLOTFR[k] + " : " + (i.nom || ""))}"${ic ? ` style="background-image:url(${IC(ic).replace("/medium/","/large/")})"` : ""}>${preb.has(i.id) ? `<span class="st" aria-hidden="true">★</span>` : ""}</button>`;
+  };
+  const st = d.stats || {};
+  const S4 = [["intellect","Intell."],["spirit","Esprit"],["spell_power","Puiss. sorts"],["spell_crit","Crit. sorts","%"],["stamina","Endur."],["mana_regen","Régén. mana"],["health","Vie"],["power","Mana"]]
+    .filter(([k]) => typeof st[k] === "number").slice(0, 8)
+    .map(([k, l, u]) => `<div class="${k==="intellect"||k==="spell_power"?"hl":""}"><b>${u ? pct(st[k]) + " %" : Math.round(st[k]).toLocaleString("fr-FR")}</b><span>${l}</span></div>`).join("");
+  const nb = (d.equipement || []).filter(i => preb.has(i.id)).length;
+  return `${note ? `<div class="note">${note}</div>` : ""}
+    <div class="me-top"><div class="who"><h3>${esc(d.nom || "")}</h3><span>Niveau ${d.niveau || "?"}${d.race ? " · " + esc(d.race) : ""}${d.classe ? " · " + esc(d.classe) : ""}</span></div>
+      <button class="ibtn" id="me-up" aria-label="Actualiser">${SPIN}</button><button class="ibtn" id="me-chg" aria-label="Changer de personnage">${PEN}</button></div>
+    <div class="pd">
+      <div class="colx">${PD_L.map(slot).join("")}</div>
+      <div class="mid">${img ? `<img src="${esc(img)}" alt="">` : `<div class="noimg">Image pas encore prête chez Blizzard (quelques heures de retard possibles).</div>`}</div>
+      <div class="colx">${PD_R.map(slot).join("")}</div>
+      <div class="bot">${PD_B.map(slot).join("")}</div>
+    </div>
+    <div class="me-meta"><span>★ ${nb} pièce${nb>1?"s":""} du pré-BiS portée${nb>1?"s":""}</span><span>${d.derniereConnexion ? "Déconnexion : " + fmtDate(d.derniereConnexion) : ""}</span></div>
+    ${S4 ? `<div class="me-stats">${S4}</div>` : ""}
+    <p class="small mut" style="margin-top:10px">Touche un objet pour voir sa fiche.</p>`;
+}
+function syncGot(d){
+  let n = 0;
+  for (const i of (d.equipement || [])) if (BYID[i.id] && !got[i.id]){ got[i.id] = 1; n++; }
+  if (n){ store.set("dr-got", got); renderFarm(); renderList(); toast(n + (n > 1 ? " objets de la liste cochés" : " objet de la liste coché") + " automatiquement"); }
+}
+function bindMe(){
+  const go2 = $("#me-go");
+  if (go2) go2.addEventListener("click", () => {
+    const v = $("#me-nom").value.trim();
+    if (!/\S+\s+\S+/.test(v) && !/\S+-\S+/.test(v)){ renderMe("Il faut le nom complet : prénom et nom de famille du personnage."); return; }
+    me = { nom: v.toLowerCase().replace(/\s+/g, "-"), nomAff: v, region: $("#me-rg").value };
+    store.set("dr-me", me); meData = null; store.set("dr-me-data", null); loadMe(true);
+  });
+  const up = $("#me-up"); if (up) up.addEventListener("click", () => loadMe(true));
+  document.querySelectorAll("#me .sl[data-id]").forEach(b => b.addEventListener("click", () => whTip("item", b.dataset.id, `${WH}item=${b.dataset.id}`)));
+  const ids = [...document.querySelectorAll("#me .sl[data-id]")].map(b => +b.dataset.id); if (ids.length) fillIcons(ids);
+  const chg = $("#me-chg"); if (chg) chg.addEventListener("click", () => { $("#me").innerHTML = meForm(); bindMe(); if (me) $("#me-rg").value = me.region || "eu"; });
+}
+function renderMe(err){
+  if (!me || err){ $("#me").innerHTML = meForm(err); bindMe(); return; }
+  $("#me").innerHTML = meData ? meView(meData) : `<p class="mut">Chargement de ton druide…</p>`; bindMe();
+}
+const MEERR = {
+  nom:"Le nom n'est pas valide : écris le prénom et le nom de famille du personnage.",
+  introuvable:"Personnage introuvable chez Blizzard. Vérifie le nom complet, qu'il est au moins niveau 10, et qu'il s'est déconnecté au moins une fois.",
+  config:"Le site n'est pas encore relié à Blizzard : les deux codes manquent dans les réglages Netlify.",
+  auth:"Blizzard refuse les codes du site : ils sont peut-être mal copiés dans Netlify.",
+  api:"Blizzard ne répond pas pour l'instant. Réessaie dans quelques minutes."
+};
+let meLoading = false;
+async function loadMe(force){
+  if (!me || meLoading) return;
+  if (!force && meData && Date.now() - (meData._t || 0) < 10 * 60 * 1000){ renderMe(); return; }
+  meLoading = true; renderMe();
+  try{
+    const r = await fetch(`/api/perso?nom=${encodeURIComponent(me.nom)}&region=${me.region || "eu"}`);
+    const j = await r.json().catch(() => ({ erreur: "api" }));
+    if (!r.ok || j.erreur){
+      const msg = MEERR[j.erreur] || MEERR.api;
+      if (j.erreur === "introuvable" || j.erreur === "nom") renderMe(msg);
+      else { $("#me").innerHTML = meData ? meView(meData, msg + " Voici les dernières infos reçues.") : `<div class="note">${msg}</div>` + meForm(); bindMe(); }
+    } else {
+      j._t = Date.now(); meData = j; store.set("dr-me-data", j); renderMe(); syncGot(j);
+    }
+  }catch(e){
+    $("#me").innerHTML = meData ? meView(meData, "Pas de connexion : voici les dernières infos reçues.") : `<div class="note">Impossible de joindre le site. Cet onglet ne marche qu'une fois le guide en ligne sur Netlify.</div>` + meForm();
+    bindMe();
+  }
+  meLoading = false;
+}
+
+/* ---------- ton niveau ---------- */
+function renderLv(){ $("#lvbtn").textContent = "Niv. " + LV; const rb = $("#route-body"); if (rb) rb.innerHTML = routeHTML(); }
+$("#lvbtn").addEventListener("click", () => {
+  const draw = () => `<div class="hd"><div><h3>Ton niveau</h3><div class="small mut">Les objets, donjons et sorts encore hors de portée passent en retrait.</div></div><button class="x" aria-label="Fermer">×</button></div>
+    <div class="lvpick"><button id="lvm" aria-label="Baisser">−</button><b id="lvv">${LV}</b><button id="lvp" aria-label="Monter">+</button></div>`;
+  openSheet(draw());
+  const set = d => { LV = Math.max(1, Math.min(60, LV + d)); store.set("dr-lv", LV); $("#lvv").textContent = LV; renderLv(); renderList(); renderFarm(); };
+  $("#lvm").addEventListener("click", () => set(-1)); $("#lvp").addEventListener("click", () => set(1));
+});
+
+/* ---------- fiches Wowhead dans le guide ---------- */
+const WHC = {};
+function whClean(html){
+  const d = document.createElement("div"); d.innerHTML = html;
+  d.querySelectorAll("script,img,.whtt-sellprice,[style*='display:none'],[style*='display: none']").forEach(e => e.remove());
+  d.querySelectorAll("a").forEach(a => { const sp = document.createElement("span"); sp.className = a.className; sp.innerHTML = a.innerHTML; a.replaceWith(sp); });
+  return d.innerHTML;
+}
+async function whTip(type, id, href){
+  openSheet(`<div class="hd"><div><h3>Fiche Wowhead</h3></div><button class="x" aria-label="Fermer">×</button></div><div class="whtt" id="whbody">Chargement…</div>
+    <div class="btnrow"><a class="btn prim" style="text-decoration:none" href="${href}" target="_blank" rel="noopener">Ouvrir sur Wowhead</a></div>`);
+  const key = "wh-" + type + id;
+  try{
+    let j = WHC[key] || store.get(key, null);
+    if (!j){
+      const r = await fetch(`https://nether.wowhead.com/forever/fr/tooltip/${type}/${id}`);
+      if (!r.ok) throw 0;
+      j = await r.json(); j = { name: j.name, icon: j.icon, tooltip: whClean(j.tooltip || "") };
+      WHC[key] = j; store.set(key, j);
+    }
+    const b = $("#whbody"); if (!b) return;
+    b.innerHTML = (j.icon ? `<img src="${IC(j.icon)}" alt="" style="width:40px;height:40px;border-radius:6px;float:right;margin:0 0 6px 8px">` : "") + j.tooltip;
+  }catch(e){
+    const b = $("#whbody"); if (b) b.textContent = "Fiche indisponible sans connexion. Le bouton ouvre la page Wowhead.";
+  }
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("a.wh"); if (!a) return;
+  const m = a.href.match(/wowhead\.com\/forever\/fr\/(item|spell|quest)=(\d+)/); if (!m) return;
+  e.preventDefault(); whTip(m[1], m[2], a.href);
+});
+
+/* ---------- appli sur l'écran d'accueil ---------- */
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+let installEvt = null;
+const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const SHARE_IC = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg>`;
+function installHTML(){
+  let how;
+  if (isIOS()) how = `<ol class="prio">
+    <li>Ouvre ce guide dans <b>Safari</b> (pas dans une autre appli).</li>
+    <li>Touche le bouton <b>Partager</b> ${SHARE_IC} en bas de l'écran.</li>
+    <li>Choisis <b>« Sur l'écran d'accueil »</b>, puis <b>Ajouter</b>.</li></ol>`;
+  else if (installEvt) how = `<p>Ton téléphone peut l'installer en un geste :</p><div class="btnrow"><button class="btn prim" id="doinstall">Installer l'appli</button></div>`;
+  else how = `<ol class="prio">
+    <li>Ouvre le menu <b>⋮</b> en haut à droite de Chrome.</li>
+    <li>Choisis <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.</li></ol>`;
+  return `<div class="hd"><img src="icon-192.png" alt=""><div><h3>Installe le carnet comme une appli</h3><div class="small mut">Une icône sur ton écran d'accueil, en plein écran, et ça marche même avec une connexion faible.</div></div><button class="x" aria-label="Fermer">×</button></div>
+    ${how}<p class="small mut" style="margin-top:10px">Tu retrouveras ces explications en bas de l'onglet Guide.</p>`;
+}
+function showInstall(){
+  openSheet(installHTML());
+  const b = $("#doinstall");
+  if (b) b.addEventListener("click", async () => { installEvt.prompt(); try { await installEvt.userChoice; } catch(e){} installEvt = null; closeSheet(); });
+}
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); installEvt = e;
+  if ($("#sheet").classList.contains("on") && $("#sheet").querySelector("ol.prio, #doinstall") && !isIOS()) showInstall();
+});
+window.addEventListener("appinstalled", () => { store.set("dr-install-seen", 1); toast("Carnet installé"); });
+if (!isStandalone() && !store.get("dr-install-seen", 0)){
+  store.set("dr-install-seen", 1);
+  setTimeout(showInstall, 1600);
+}
+
+/* ---------- navigation ---------- */
+function go(v){
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === v));
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  document.body.dataset.v = v; store.set("dr-tab", v); window.scrollTo(0, 0);
+  if (v === "me") loadMe(false);
+}
+document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => go(b.dataset.v)));
+$("#seg-list").addEventListener("click", () => seg("list"));
+$("#seg-doll").addEventListener("click", () => seg("doll"));
+$("#seg-farm").addEventListener("click", () => seg("farm"));
+
+$("#installagain").addEventListener("click", showInstall);
+renderMe(); renderGuide(); renderLv(); renderList(); renderFarm(); renderDoll(); renderTalents();
+seg(store.get("dr-seg", "list"));
+go(store.get("dr-tab", "guide"));
+</script>
+</body>
+</html>

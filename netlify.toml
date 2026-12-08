@@ -1,0 +1,4 @@
+# Carnet du druide : site statique + une fonction qui lit le personnage chez Blizzard
+[build]
+  publish = "."
+  functions = "netlify/functions"
