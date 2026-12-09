@@ -404,7 +404,7 @@ function routeHTML(){
 <li><b>Accès à Onyxia</b> : chaque joueur doit avoir l'Amulette de Feu-drake dans ses sacs. La chaîne est longue (volet « Raids ») : commence-la tôt.</li>
 <li><b>Tarnished Undermine Real</b> : dès le niveau 55, chaque boss de donjon de fin de jeu en donne une par jour. Il t'en faut beaucoup (voir Équipement, Par donjon).</li>
 <li><b>Faveur marchande</b> : remplis des caisses égarées et rends-les au camp de l'Azeroth Commerce Authority (Trois-Chemins, Les Carmines). Elle paie des recettes d'enchantement utiles pour toi.</li>
-<li><b>Garde chaque pièce du Cœur-sauvage</b> (T0) : la chaîne T0.5 les transforme en Cœur-Farouche.</li>
+<li><b>Garde chaque pièce du Cœur-sauvage</b> (T0) : trois pièces portées ensemble donnent +18 aux soins, et la chaîne T0.5 les transforme en Cœur-Farouche.</li>
 </ul>`;
 }
 
@@ -412,7 +412,7 @@ const LEAVES = [
   { icon:"spell_nature_healingtouch", t:"L'essentiel", s:"Ce qui fait le druide Restauration", h:`
 <ul>
 <li><b>Tes forces</b> : très polyvalent, solide, et tu soignes en te déplaçant mieux que les autres soigneurs. Facile à prendre en main. <b>Tes faiblesses</b> : la mana sur les longs combats, et aucune dissipation de magie ni de maladie.</li>
-<li><b>Tes soins</b> : ${S(25299,"Récupération")} (sur la durée, instantané), ${S(9858,"Rétablissement")} (un soin direct, puis sur la durée), ${S(18562,"Prompte guérison")} (instantané, sur une cible qui a l'un des deux), ${S(25297,"Toucher guérisseur")} (le gros soin, lent), ${S(9863,"Tranquillité")} (le groupe) et, en spé 2, ${S(408120,"Croissance sauvage")}.</li>
+<li><b>Tes soins</b> : ${S(25299,"Récupération")} (sur la durée, instantané), ${S(9858,"Rétablissement")} (un soin direct, puis sur la durée), ${S(18562,"Prompte guérison")} (instantané, sur une cible qui a l'un des deux), ${S(25297,"Toucher guérisseur")} (le gros soin, lent), ${S(9863,"Tranquillité")} (le groupe) et, en spés 2 et 3, ${S(408120,"Croissance sauvage")}.</li>
 <li><b>Ton bouton d'urgence</b> : ${S(17116,"Rapidité de la nature")} puis ${S(25297,"Toucher guérisseur")}, instantané. La macro est plus bas.</li>
 <li><b>Ton utilité</b> : ${S(20748,"Renaissance")} en plein combat, ${S(29166,"Innervation")}, ${S(21850,"Don du fauve")}, ${S(2893,"Abolir le poison")}, ${S(2782,"Délivrance de la malédiction")}, et ${S(22812,"Écorce")} pour encaisser.</li>
 </ul>`},
@@ -436,7 +436,8 @@ const LEAVES = [
 <li>${S(25297,"Toucher guérisseur")} en dernier recours : peu efficace face aux autres soigneurs.</li>
 <li>${S(24977,"Essaim d'insectes")} sur le boss si personne ne le met : −2 % de chances de toucher pour lui.</li>
 </ol>
-<div class="note"><b>Augure de clarté.</b> Quand il se déclenche, ton prochain sort est gratuit : garde-le pour un sort cher comme Croissance sauvage ou Rétablissement.</div>`},
+<div class="note"><b>Augure de clarté.</b> Quand il se déclenche, ton prochain sort est gratuit : garde-le pour un sort cher comme Croissance sauvage ou Rétablissement.</div>
+<p class="small mut">En raid, DoubleZug conseille plutôt la spé 3 (onglet Talents) : les 5 points d'Essaim d'insectes et de Colère stellaire passent en Restauration. Garde cette spé 2 si personne d'autre ne met Essaim d'insectes sur le boss.</p>`},
   { icon:"spell_nature_rejuvenation", t:"De 58 à 60", s:"Sorts à apprendre et choses à lancer", id:"route"},
   { icon:"inv_misc_bag_10", t:"Avant d'entrer en donjon", s:"La liste à cocher", id:"check"},
   { icon:"spell_nature_resistnature", t:"Soigner en donjon", s:"Les bons réflexes, d'après DoubleZug", h:`
@@ -492,7 +493,7 @@ const LEAVES = [
 <dt>Tête</dt><dd>${I(252561,"Couronne vivante",4)} · Cuir 300<span class="alt">Patron sur les Warpwood Treants (Hache-Tripes Est). 20 Cuirs robustes, 20 Essences de vie, 20 Essences d'eau, 10 Pristine Scale, 4 Cuirs robustes traités, 10 Fils runiques, 20 Fel Leather.</span></dd>
 <dt>Dos</dt><dd>${I(18510,"Peau du Fauve",4)} · Cuir 300<span class="alt">Patron dans la réserve de Knot Thimblejack (Hache-Tripes Nord). 30 Cuirs robustes, 12 Essences de vie, 10 Essences d'eau, 8 Acides de larve, 3 Cuirs robustes traités, 8 Fils runiques.</span></dd>
 </dl>
-<p><b>Enchantement</b> : tu enchantes ton propre équipement (détails dans le volet précédent), et tu peux fabriquer l'${I(279250,"Idole de rapidité",4)} (Enchantement 300). Sa formule n'a pas encore de source connue : surveille-la, l'idole se vend aussi à l'hôtel des ventes.</p>
+<p><b>Enchantement</b> : tu enchantes ton propre équipement (détails dans le volet précédent), et tu fabriques le ${I(249396,"Champignon mystique",3)} (Enchantement 130, formule chez Alynsia aux Carmines). Tu peux aussi fabriquer l'${I(279250,"Idole de rapidité",4)} (Enchantement 300), mais sa formule n'a pas encore de source connue : surveille-la, l'idole se vend aussi à l'hôtel des ventes.</p>
 <p>Pour la chaîne T0.5, tu fabriques toi-même le <b>Cuir enchanté</b> (Enchantement), le <b>Cuir robuste traité</b> (Cuir) et les <b>Grands éclats brillants</b> (en désenchantant).</p>
 <p class="small mut">Method classe Cuir + Dépeçage et Herboristerie + Alchimie en tête pour un druide restauration. Ton duo Cuir + Enchantement est plus coûteux en matériaux, mais il t'équipe et t'enchante toi-même : garde-le.</p>
 <p><b>Elfe de la nuit</b> : ${S(20580,"Camouflage dans l'ombre")} pour te rendre discret, et ${S(20585,"Esprit feu follet")} (+75 % de vitesse en fantôme, pratique après une mort). Method donne un léger avantage au Skyborne grâce à sa hâte, mais les écarts entre races sont minimes.</p>`},
@@ -513,7 +514,7 @@ const LEAVES = [
 <div class="macro">#showtooltip
 /cast [swimming] Forme aquatique; [outdoors] Forme de voyage; Forme de félin<button class="copy">Copier</button></div>`},
   { icon:"inv_misc_head_dragon_black", t:"Raids", s:"Ouverture le 9 décembre", id:"raids"},
-  { icon:"inv_chest_plate06", t:"Le Cœur-Farouche (T0.5)", s:"La chaîne pour 5 pièces de ton pré-BiS", id:"t05"}
+  { icon:"inv_chest_plate06", t:"Le T0.5 (Cœur-Farouche)", s:"Ce que c'est, ce que ça coûte, et ta liste d'étapes", id:"t05"}
 ];
 
 const CHECK = [
@@ -524,7 +525,7 @@ const CHECK = [
  "Potions de mana ou de régénération majeures",
  "Huile de sorcier brillante sur l'arme",
  "Macros de soin au survol sur ta barre",
- "Bonne spé active (spé 2 pour soigner)",
+ "Bonne spé active (spé 2 en donjon, spé 3 en raid)",
  "Équipement réparé, sacs vidés",
  "Clé du donjon si besoin (voir Équipement, Par donjon)"
 ];
@@ -549,31 +550,36 @@ function bindChecks(){
 const T05 = [
  {h:"Avant de commencer", m:"Niveau 58 · environ 600 à 700 po et 12 à 20 h en tout (Method)", s:[
   "Les pièces T0 « Cœur-sauvage » de la partie en cours (coche-les dans Équipement, Par donjon)",
-  "Aube d'argent Honoré, nécessaire pour les parties 3 et 4",
-  "À chaque remise, choisis la boîte de la version <b>Restauration</b>"]},
- {h:"Partie 1 · Poignets", m:"20 po · rends les Brassards du Coeur-sauvage", s:[
-  "Deliana, à Forgefer : quête « An Earnest Proposition »",
-  "15 Winterspring Blood Samples (Berceau-de-l'Hiver), seulement quand la quête est en cours"]},
- {h:"Partie 2 · Ceinture et mains", m:"Environ 80 po · rends la Ceinture et les Gants du Coeur-sauvage", s:[
+  "Aube d'argent Honoré : Warcraft Tavern la demande pour toute la chaîne, elle sert au moins à acheter le Brasero sanctifié de la partie 4",
+  "À chaque remise, choisis la version <b>Restauration</b>"]},
+ {h:"Partie 1 · Poignets", m:"20 po · 30 min · facile, en solo · rends les Brassards du Coeur-sauvage", s:[
+  "Deliana, dans la salle du trône de Forgefer : quête « An Earnest Proposition »",
+  "15 Winterspring Blood Samples sur les ours et les félins du Berceau-de-l'Hiver, seulement quand la quête est en cours"]},
+ {h:"Partie 2 · Ceinture et mains", m:"Environ 150 po · 3 à 5 h · facile, presque tout en solo · rends la Ceinture et les Gants du Coeur-sauvage", s:[
   "Mux Manascrambler, à Gadgetzan : « A Supernatural Device »",
-  "Distillateur : 1 Delicate Arcanite Converter, 4 Essences éternelles supérieures, 10 Huiles de pierre-écaille, 25 Cendres volcaniques, 40 po",
-  "12 ectoplasmes de chaque sorte : Silithus, Berceau-de-l'Hiver, Maleterres de l'Est",
+  "Distillateur : 1 Delicate Arcanite Converter, 4 Essences éternelles supérieures, 10 Huiles de pierre-écaille, 25 Cendres volcaniques (Steppes ardentes), 40 po",
+  "12 ectoplasmes de chaque sorte : fantômes du village de Southwind (Silithus), banshees du lac Kel'Theril (Berceau-de-l'Hiver), banshees des Maleterres de l'Est. Le distillateur dure 5 min et brûle 1 carburant de fusée à chaque pose : tu en reçois 8",
   "Noyau de magma sur Magma Lord Bokk (sud des Steppes ardentes)",
-  "Fel Elemental Rod chez Vi'el (Berceau-de-l'Hiver), 40 po",
-  "Retour à Deliana. <b>Ne détruis jamais le révélateur de fantômes</b>"]},
- {h:"Partie 3 · Pieds, jambes, épaules", m:"Environ 300 po · rends les Bottes, le Kilt et les Spallières du Coeur-sauvage", s:[
-  "Anthion Harmon, devant l'entrée de service de Stratholme (avec le révélateur)",
-  "Baron Vaillefendre tué en moins de 45 min pour sauver Ysida",
-  "Matériaux : 20 Cuirs enchantés, 3 Étoffes lunaires, 3 Barres de sombrefer, 4 Cuirs robustes traités, 4 Runes sombres, 8 Grands éclats brillants",
-  "25 Ogre Warbeads et 1 Jeering Spectre's Essence (Scholomance)",
-  "Bannière à Falrin Treeshaper (Hache-Tripes Ouest), puis Theldren dans l'arène des Profondeurs de Rochenoire"]},
- {h:"Partie 4 · Tête et torse", m:"Environ 120 po · rends la Coiffe et le Gilet du Coeur-sauvage", s:[
-  "Bodley, sur le balcon du Mont Rochenoire, et le Brasero de l'appel (Aube d'argent Honoré)",
-  "Quête de druide : Starbreeze Village Relic (Frostwhisper Gorge, Berceau-de-l'Hiver)",
-  "Quête de druide : Druidical Remains (Hive'Regal, Silithus)",
-  "Invoquer Isalien à Hache-Tripes Est, dans la salle d'Alzzin the Wildshaper",
-  "Invoquer Mor Grayhoof au Pic Rochenoire inférieur, dans la salle du maître de guerre Voone",
-  "1 Flacon de pouvoir suprême, puis Lord Valthalak au Pic Rochenoire supérieur (combat à 10)"]}
+  "Fel Elemental Rod chez Vi'el, dans la Darkwhisper Gorge (sud du Berceau-de-l'Hiver), 40 po. Des élites de niveau 60 rôdent autour : viens accompagné",
+  "Retour à Deliana. <b>Ne détruis jamais le révélateur de fantômes</b> : il sert jusqu'à la fin"]},
+ {h:"Partie 3 · Pieds, jambes, épaules", m:"Environ 300 à 350 po · 3 à 5 h · moyen, en groupe · rends les Bottes, le Kilt et les Spallières du Coeur-sauvage", s:[
+  "Anthion Harmon, devant l'entrée principale de Stratholme (visible avec le révélateur)",
+  "Côté mort-vivant : le Baron Vaillefendre tué moins de 45 min après l'ouverture de la grille, pour sauver Ysida",
+  "Matériaux : 20 Cuirs enchantés, 3 Étoffes lunaires, 3 Barres de sombrefer, 4 Cuirs robustes traités",
+  "25 Ogre Warbeads sur les ogres Gordok de Hache-Tripes ou les ogres Pierre-du-pic du Pic inférieur, à rendre à Falrin Treeshaper (bibliothèque de Hache-Tripes, clé en croissant)",
+  "1 Jeering Spectre's Essence (fantômes de Hache-Tripes Ouest), 4 Runes sombres (Scholomance ou hôtel des ventes), 8 Grands éclats brillants",
+  "Bannière posée dans l'arène des Profondeurs de Rochenoire <b>avant</b> l'arrivée du Grand juge Grimstone, sinon il faut réinitialiser. Bats Theldren et ses gladiateurs : ils visent les soigneurs"]},
+ {h:"Partie 4 · Tête et torse", m:"Environ 150 po · 6 à 8 h · difficile, beaucoup de groupes · rends la Coiffe et le Gilet du Coeur-sauvage", s:[
+  "Bodley, sur le balcon du Mont Rochenoire, devant le Pic supérieur (Sceau de l'ascension)",
+  "Les trois rois de la flamme : Lord Incendius (Profondeurs de Rochenoire), Pyrogarde Prophète ardent (Pic supérieur), et l'Exécuteur Asharell, invoqué au Brasero oublié dans une grotte des Steppes ardentes (groupe de 5)",
+  "Brasero sanctifié, 120 po chez l'Aube d'argent (Honoré)",
+  "Quête de druide : Starbreeze Village Relic, sur les géants et les préservateurs de la gorge de Frostwhisper (Berceau-de-l'Hiver)",
+  "Morceau gauche de l'amulette : invoquer Isalien à Hache-Tripes Est, dans la salle d'Alzzin the Wildshaper",
+  "Morceau droit : invoquer Mor Grayhoof au Pic Rochenoire inférieur, dans la salle du maître de guerre Voone",
+  "20 Bloodkelp sur les nagas élites de l'île d'Alcaz (Marécage d'Âprefange), en groupe de préférence",
+  "1 Flacon de pouvoir suprême et 40 Brassards de Rochenoire (orcs élites du Pic)",
+  "Lord Valthalak, invoqué dans la salle de la Bête au Pic supérieur. Utilise l'amulette sur son corps avant de quitter le donjon",
+  "Retour à Deliana. Bodley te donne aussi un Brasero d'invocation, à garder : il invoque de nouveau les boss de la chaîne, avec leur butin complet"]}
 ];
 const ONY = [
  "Helendis Riverhorn (Steppes ardentes) : « Dragonkin Menace »",
@@ -597,7 +603,38 @@ function progHTML(id, n, all){
 }
 function t05HTML(){
   const {n, all, body} = listHTML(T05, t05, "t5");
-  return `<p class="small mut">Cinq pièces de ton pré-BiS sont des Cœur-Farouche (mains, jambes, pieds, plus tête et épaules en alternative). On les obtient en améliorant l'ensemble T0, en quatre parties. Coche au fur et à mesure.</p>` + progHTML("t5", n, all) + body;
+  return `<h3 style="margin-bottom:6px">C'est quoi ?</h3>
+<p>Le <b>T0</b> (Cœur-sauvage) est l'ensemble de donjon du druide : 8 pièces qui tombent au Pic Rochenoire, à la Scholomance et à Stratholme. Le <b>T0.5</b> (Cœur-Farouche) en est la version améliorée. Il ne tombe sur aucun boss : on l'obtient par une longue chaîne d'environ 29 quêtes, qui commence chez Deliana à Forgefer.</p>
+<p>À chaque étape, tu <b>rends</b> une ou plusieurs pièces T0 et tu reçois la pièce T0.5 du même emplacement. La pièce T0 est perdue : rien ne sert de la garder en double.</p>
+<p>Dans Forever, chaque pièce existe en 4 versions : Équilibre, Combat farouche, tank et Restauration. Tu choisis à la remise, et ce choix ne s'annule pas. Prends toujours <b>Restauration</b> : ce sont les pièces de ce carnet (Gantelets, Pantalon, Sandales…). Une fois toute la chaîne finie, Deliana te vend les pièces des autres versions.</p>
+<h3 class="sub3">Les bonus d'ensemble</h3>
+<dl class="kv">
+<dt>T0</dt><dd>Cœur-sauvage, 3 pièces : +18 aux soins<span class="alt">2 pièces : +8 à toutes les résistances. C'est ce bonus que DoubleZug garde avec les épaules, les mains et les pieds.</span></dd>
+<dt>T0.5</dt><dd>Cœur-Farouche, 3 pièces : +8 mana toutes les 5 s<span class="alt">2 pièces : +8 aux résistances. 4 pièces : tes sorts ont une chance de rendre 200 mana. 6 pièces : +23 aux soins.</span></dd>
+</dl>
+<p class="small mut">Les deux ensembles ne s'additionnent pas : une pièce T0 et une pièce T0.5 comptent pour deux ensembles différents.</p>
+<h3 class="sub3">Ce que ça coûte</h3>
+<dl class="kv">
+<dt>Partie 1</dt><dd>Poignets · 20 po · 30 min<span class="alt">Facile, en solo.</span></dd>
+<dt>Partie 2</dt><dd>Ceinture et mains · environ 150 po · 3 à 5 h<span class="alt">Facile, presque tout en solo. Surtout des allers-retours entre Tanaris, Silithus, le Berceau-de-l'Hiver et les Maleterres.</span></dd>
+<dt>Partie 3</dt><dd>Pieds, jambes, épaules · environ 300 à 350 po · 3 à 5 h<span class="alt">Moyen. Trois passages en groupe : Stratholme chronométré, Hache-Tripes, Profondeurs de Rochenoire. Les matériaux coûtent le plus cher.</span></dd>
+<dt>Partie 4</dt><dd>Tête et torse · environ 150 po · 6 à 8 h<span class="alt">Difficile. Cinq invocations de boss, l'île d'Alcaz et Lord Valthalak, presque tout en groupe.</span></dd>
+</dl>
+<p class="small mut">Total : environ 600 à 700 po et 12 à 20 h selon Method. La fin de la chaîne rapporte aussi un point d'héritage.</p>
+<h3 class="sub3">Ce qui est difficile</h3>
+<ul>
+<li><b>Les pièces T0 à rendre.</b> Brassards, ceinture et gants sont liés quand équipés : achète-les à l'hôtel des ventes. Bottes, kilt, épaules, coiffe et gilet sont liés quand ramassés : il faut les obtenir toi-même dans les donjons (voir Équipement, Par donjon).</li>
+<li><b>Le Baron en moins de 45 min</b> : un groupe qui connaît Stratholme suffit. Mourir ne fait pas échouer l'évènement.</li>
+<li><b>Theldren</b> dans l'arène : lui et ses gladiateurs n'ont pas de menace et visent le soigneur. C'est toi.</li>
+<li><b>La partie 4</b> : beaucoup de groupes à réunir (Asharell, Alcaz, Valthalak) et un Flacon de pouvoir suprême, qui demande un Lotus noir.</li>
+</ul>
+<p>Ton métier aide : tu fabriques toi-même les 20 Cuirs enchantés et les Cuirs robustes traités, et tu obtiens les Grands éclats brillants en désenchantant.</p>
+<h3 class="sub3">Ça vaut le coup pour toi ?</h3>
+<p><b>Oui pour les parties 1 à 3.</b> Elles donnent 3 pièces de ton pré-BiS optimal (Gantelets, Pantalon, Sandales) et le bonus 3 pièces, pour un coût raisonnable. Sur les épaules, les mains, les jambes et les pieds, ton pré-BiS optimal fait environ 28 soins de plus que la combinaison T0 de DoubleZug, bonus compris.</p>
+<p><b>La partie 4 est facultative.</b> Ta Couronne vivante et les Robes of the Exalted sont meilleures que la Coiffure et l'Étreinte. Elle sert surtout au Brasero d'invocation et à finir l'ensemble.</p>
+<p class="small mut">Le bonus 6 pièces (+23 aux soins) se débloque dès la fin de la partie 3, si tu portes aussi les poignets, la ceinture et les épaules T0.5. Mais il te fait renoncer à la Sash of Mercy et aux Épaulières en étoffe lunaire : il ne vaut le coup que si tu n'as pas ces deux pièces.</p>
+<h3 class="sub3">Ta liste d'étapes</h3>
+<p class="small mut">Coche au fur et à mesure.</p>` + progHTML("t5", n, all) + body;
 }
 function raidsHTML(){
   const {n, all, body} = listHTML([{h:"Accès à Onyxia (Alliance)", m:"", s:ONY}], ony, "on");
@@ -644,7 +681,8 @@ const SOURCES = [
   'Spé 1 : <a class="wh" href="https://talentsforever.com/druid/60/4532220110001--055300310311305-lnm2rmq1uBAEHFC1ICDMtq1vwqy-12" target="_blank" rel="noopener">NGRG de MMARKERS</a> (Talents Forever, version du 4 déc.). Spé 2 : <a class="wh" href="https://mobalytics.gg/wow-forever/classes/restoration-druid-guide-doublezug" target="_blank" rel="noopener">DoubleZug</a> (Mobalytics, variante Insect Swarm, et son volet jeu).',
   '<a class="wh" href="https://www.zockify.com/forever/druid/talents/" target="_blank" rel="noopener">Zockify</a> (5 déc.) : textes français des talents. Recettes de <a class="wh" href="https://www.zockify.com/forever/professions/leatherworking/recipes/" target="_blank" rel="noopener">cuir</a> et d\'<a class="wh" href="https://www.zockify.com/forever/professions/enchanting/recipes/" target="_blank" rel="noopener">enchantement</a>.',
   'Wowhead WoW Forever (français) : noms, caractéristiques des objets et valeurs des sorts.',
-  '<a class="wh" href="https://www.method.gg/wow-forever/dungeon-tier-sets-and-full-tier-dungeon-set-quest-chain-guide-in-wow-forever" target="_blank" rel="noopener">Method</a> et <a class="wh" href="https://wowhandbook.com/endgame/t05-upgrade/" target="_blank" rel="noopener">WoW Handbook</a> : ensembles T0 et T0.5.',
+  '<a class="wh" href="https://www.method.gg/wow-forever/dungeon-tier-sets-and-full-tier-dungeon-set-quest-chain-guide-in-wow-forever" target="_blank" rel="noopener">Method</a>, <a class="wh" href="https://www.warcrafttavern.com/forever/guides/dungeon-set-2-quests/" target="_blank" rel="noopener">Warcraft Tavern</a>, <a class="wh" href="https://guided.news/en/guides/wow-forever-tier-05-questline-start-requirements/" target="_blank" rel="noopener">guided.news</a>, <a class="wh" href="https://www.destructoid.com/how-to-get-tier-0-5-dungeon-sets-in-wow-forever-and-is-it-worth-the-gold/" target="_blank" rel="noopener">Destructoid</a> et <a class="wh" href="https://wowhandbook.com/endgame/t05-upgrade/" target="_blank" rel="noopener">WoW Handbook</a> : ensembles T0 et T0.5.',
+  'DoubleZug, vidéo « Restoration Druid – An Abridged Guide » : spé 3 et ses deux sets WoWSims (<a class="wh" href="https://tinyurl.com/2p9r7fbj" target="_blank" rel="noopener">facile</a>, <a class="wh" href="https://tinyurl.com/77epsw9e" target="_blank" rel="noopener">pré-BiS</a>).',
   '<a class="wh" href="https://www.method.gg/wow-forever/tarnished-undermine-reals-in-wow-forever-how-to-farm-them-and-all-items" target="_blank" rel="noopener">Method</a> : Tarnished Undermine Real. <a class="wh" href="https://www.wow-professions.com/forever/merchants-favor-durotar-supply-azeroth-commerce" target="_blank" rel="noopener">wow-professions</a> : Faveur marchande.',
   '<a class="wh" href="https://www.warcrafttavern.com/forever/guides/raids/" target="_blank" rel="noopener">Warcraft Tavern</a> et <a class="wh" href="https://www.gamerfuzion.com/world-of-warcraft-forever-raids-december-9-barrow-deeps-hyjal-summit-onyxia-attunement/" target="_blank" rel="noopener">GamerFuzion</a> : raids et accès à Onyxia. <a class="wh" href="https://warcrafttavern.com/forever/news/hunter-nerfs-rogue-buffs-wow-forever-class-tuning-for-december-4-7" target="_blank" rel="noopener">Warcraft Tavern</a> : correctifs des 4 et 7 déc.'
 ];
@@ -681,17 +719,22 @@ const ITEMS = [
  {id:252561,s:"head",o:1,g:"job",rl:56,q:4,ic:"inv_helmet_32",n:"Couronne vivante",src:"Tu peux la fabriquer (Cuir 300). Patron sur les Warpwood Treants de Hache-Tripes Est.",st:{heal:73,int:18,spi:14,arm:152}},
  {id:226786,s:"head",g:"t05",rl:58,q:4,ic:"inv_helmet_27",n:"Coiffure Cœur-Farouche",src:"T0.5, partie 4 : rends la Coiffe du Coeur-sauvage.",st:{heal:33,int:17,spi:16,sta:16,crit:1,arm:150}},
  {id:16720,s:"head",t0:1,g:"scholo",rl:57,q:3,ic:"inv_helmet_27",n:"Coiffe du Coeur-sauvage",src:"Scholomance : Sombre Maître Gandling.",st:{heal:15,int:20,spi:20,sta:10,str:6,arm:141}},
+ {id:260212,s:"head",g:"quest",q:3,ic:"inv_helmet_50",n:"Mauvais chapeau",src:"Quête élite "+Q(89015,"Deadliest Catch")+" (niveau 56), halte de Talrendis en Azshara : au choix. Choix de DoubleZug, set facile.",st:{heal:37,int:17,spi:17,arm:65}},
  {id:18723,s:"neck",o:1,g:"strat",rl:57,q:3,ic:"inv_jewelry_necklace_01",n:"Animated Chain Necklace",src:"Stratholme, côté mort-vivant : Ramstein the Gorger.",st:{heal:33,spi:7,sta:8}},
  {id:13960,s:"neck",g:"scholo",rl:56,q:3,ic:"inv_misc_orb_03",n:"Heart of the Fiend",src:"Scholomance : Kirtonos le Héraut.",st:{heal:22,spi:10,sta:10}},
+ {id:1443,s:"neck",g:"hv",rl:55,q:4,ic:"inv_jewelry_amulet_01",n:"Jeweled Amulet of Cainwyn",src:"Butin aléatoire, lié quand équipé : hôtel des ventes. Choix de DoubleZug en pré-BiS : moins de soins que le collier de Ramstein, mais plus d'Intelligence et d'Esprit.",st:{heal:18,int:18,spi:10}},
+ {id:10829,s:"neck",g:"st",rl:51,q:3,ic:"inv_jewelry_amulet_04",n:"Dragon's Eye",src:"Temple englouti : Ombre d'Eranikus (28 %). Choix de DoubleZug, set facile.",st:{heal:13,spi:15}},
  {id:14139,s:"shoulder",o:1,g:"hv",rl:56,q:3,ic:"inv_shoulder_02",n:"Epaulières en étoffe lunaire",src:"Couture, liées quand équipées : hôtel des ventes ou tailleur.",st:{heal:37,spi:11,sta:9,arm:65}},
  {id:226785,s:"shoulder",g:"t05",rl:58,q:3,ic:"inv_shoulder_01",n:"Mantelet Cœur-Farouche",src:"T0.5, partie 3 : rends les Spallières du Coeur-sauvage.",st:{heal:22,int:13,spi:12,sta:12,arm:136}},
  {id:16718,s:"shoulder",t0:1,g:"lbrs",rl:55,q:3,ic:"inv_shoulder_01",n:"Spallières du Coeur-sauvage",src:"Pic Rochenoire inférieur : Gizrul the Slavener.",st:{heal:20,int:18,spi:8,sta:9,arm:127}},
  {id:18510,s:"back",o:1,g:"job",rl:57,q:4,ic:"inv_misc_cape_01",n:"Peau du Fauve",src:"Tu peux la fabriquer (Cuir 300). Patron dans la réserve de Knot Thimblejack (Hache-Tripes Nord).",st:{heal:42,int:10,sta:8,arm:48}},
  {id:272413,s:"back",g:"rep",rl:60,q:3,ic:"inv_misc_cape_06",n:"Drapé de récupération",src:"75 Tarnished Undermine Real. Niveau 60.",st:{heal:31,sta:8,mp5:4,arm:46}},
+ {id:18350,s:"back",g:"dmw",rl:56,q:3,ic:"inv_misc_cape_18",n:"Amplifying Cloak",src:"Hache-Tripes Ouest : Magister Kalendris (19 %). Choix de DoubleZug.",st:{heal:15,spi:14,arm:43}},
  {id:13346,s:"chest",o:1,g:"strat",rl:58,q:3,ic:"inv_chest_cloth_08",n:"Robes of the Exalted",src:"Stratholme, côté mort-vivant : Baron Vaillefendre.",st:{heal:40,int:8,spi:25,arm:89}},
  {id:22272,s:"chest",g:"st",q:3,ic:"inv_chest_leather_08",n:"Forest's Embrace",src:"Quête de druide "+Q(9053,"Un meilleur ingrédient")+" (Temple englouti). Tu l'as peut-être déjà.",st:{heal:44,int:9,spi:8,mp5:6,arm:151}},
  {id:226783,s:"chest",g:"t05",rl:58,q:4,ic:"inv_chest_plate06",n:"Étreinte Cœur-Farouche",src:"T0.5, partie 4 : rends le Gilet du Coeur-sauvage.",st:{heal:37,int:16,spi:15,sta:16,arm:185}},
  {id:16706,s:"chest",t0:1,g:"ubrs",rl:58,q:3,ic:"inv_chest_plate06",n:"Gilet du Coeur-sauvage",src:"Pic Rochenoire supérieur : Général Drakkisath.",st:{heal:11,int:20,spi:20,sta:13,arm:176}},
+ {id:12462,s:"chest",g:"st",rl:50,q:4,ic:"inv_chest_cloth_42",n:"Embrace of the Wind Serpent",src:"Temple englouti : Ombre d'Hakkar, seulement 1,9 %. Choix de DoubleZug en pré-BiS : à peu près l'équivalent des Robes of the Exalted.",st:{heal:33,int:10,spi:30,arm:86},fx:"+10 à la résistance à la nature"},
  {id:19595,s:"wrist",o:1,g:"rep",rl:60,q:4,ic:"inv_bracer_13",n:"Manchettes de dryade",src:"Goulet des Chanteguerres : Exalté avec les Sentinelles d'Aile-argent.",st:{heal:22,int:8,spi:7,sta:8,arm:44}},
  {id:13208,s:"wrist",g:"lbrs",rl:56,q:3,ic:"inv_bracer_07",n:"Bleak Howler Armguards",src:"Pic Rochenoire inférieur : Gizrul the Slavener.",st:{heal:15,int:9,spi:14,arm:75}},
  {id:226782,s:"wrist",g:"t05",rl:58,q:3,ic:"inv_bracer_09",n:"Manchettes Cœur-Farouche",src:"T0.5, partie 1 : rends les Brassards du Coeur-sauvage.",st:{heal:18,int:9,spi:11,sta:8,arm:79}},
@@ -703,6 +746,7 @@ const ITEMS = [
  {id:19047,s:"waist",g:"hv",rl:53,q:3,ic:"inv_belt_09",n:"Sagesse des Grumegueules",src:"Couture, liée quand équipée : hôtel des ventes ou tailleur.",st:{heal:31,int:14,spi:9,arm:46}},
  {id:226780,s:"waist",g:"t05",rl:58,q:3,ic:"inv_belt_15",n:"Corde Cœur-Farouche",src:"T0.5, partie 2 : rends la Ceinture du Coeur-sauvage.",st:{heal:20,int:13,spi:12,sta:12,mp5:2,arm:102}},
  {id:16716,s:"waist",t0:1,g:"lbrs",rl:53,q:3,ic:"inv_belt_15",n:"Ceinture du Coeur-sauvage",src:"Monstres du Pic Rochenoire ou de Scholomance. Liée quand équipée : aussi à l'hôtel des ventes.",st:{heal:11,int:17,spi:10,sta:9,arm:93}},
+ {id:272398,s:"waist",g:"rep",rl:60,q:4,ic:"inv_belt_05",n:"Corde de conservateur",src:"100 Tarnished Undermine Real chez Pix Xizzix. Druide uniquement. Choix de DoubleZug : 30 soins de moins que la Sash of Mercy, mais deux fois plus d'Esprit.",st:{heal:23,spi:24,sta:14,arm:104}},
  {id:226787,s:"legs",o:1,g:"t05",rl:58,q:3,ic:"inv_pants_08",n:"Pantalon Cœur-Farouche",src:"T0.5, partie 3 : rends le Kilt du Coeur-sauvage.",st:{heal:31,int:16,spi:18,sta:15,arm:160}},
  {id:16694,s:"legs",g:"strat",rl:56,q:3,ic:"inv_pants_08",n:"Pantalon de dévot",src:"Stratholme, côté mort-vivant : Baron Vaillefendre.",st:{heal:24,int:15,spi:23,sta:12,arm:76}},
  {id:16719,s:"legs",t0:1,g:"strat",rl:56,q:3,ic:"inv_pants_08",n:"Kilt du Coeur-sauvage",src:"Stratholme, côté mort-vivant : Baron Vaillefendre.",st:{heal:24,int:14,spi:14,sta:14,str:12,arm:150}},
@@ -714,7 +758,8 @@ const ITEMS = [
  {id:18491,s:"weapon",g:"dme",rl:57,q:3,ic:"inv_weapon_shortblade_21",n:"Lorespinner",src:"Quête "+Q(7488,"Le filet de Lethtendris")+" (Hache-Tripes Est), à rendre à Feathermoon.",st:{heal:124,int:6,spi:5,sta:5,mp5:3}},
  {id:19312,s:"offhand",o:1,g:"rep",rl:55,q:4,ic:"inv_misc_flower_04",n:"Lei du Donneur de vie",src:"Vallée d'Alterac : Exalté avec la garde Foudrepique.",st:{heal:37,sta:11,mp5:5}},
  {id:15805,s:"offhand",g:"scholo",q:3,ic:"inv_misc_flower_04",n:"Penelope's Rose",src:"Quête "+Q(5384,"Kirtonos le Héraut")+" (Eva Sarkhoff, devant la Scholomance), au choix.",st:{heal:22,int:11,spi:10}},
- {id:279250,s:"relic",o:1,g:"job",rl:60,q:4,ic:"ability_druid_nourish",n:"Idole de rapidité",src:"Tu peux la fabriquer (Enchantement 300), mais la formule n'a pas encore de source connue. Liée quand équipée : hôtel des ventes.",st:{},fx:"Prompte guérison recharge 3 s plus vite"},
+ {id:249396,s:"relic",o:1,g:"job",rl:20,q:3,ic:"inv_mushroom_11",n:"Champignon mystique",src:"Tu le fabriques (Enchantement 130). Formule chez Alynsia, aux Carmines, pour 45 Faveur marchande. Matériaux : 1 Petit éclat scintillant, 2 Essences de magie supérieures, 5 Poussières étranges, 1 Champignon à pois rouges. Choix de DoubleZug dans ses deux sets.",st:{},fx:"+5 % d'Esprit : plus de régénération et une Floraison plus forte"},
+ {id:279250,s:"relic",g:"job",rl:60,q:4,ic:"ability_druid_nourish",n:"Idole de rapidité",src:"Le choix de Method. Tu peux la fabriquer (Enchantement 300), mais la formule n'a pas encore de source connue. Liée quand équipée : hôtel des ventes.",st:{},fx:"Prompte guérison recharge 3 s plus vite"},
  {id:272429,s:"relic",g:"rep",rl:60,q:3,ic:"inv_elemental_primal_life",n:"Idole de synthèse",src:"50 Tarnished Undermine Real. Niveau 60.",st:{},fx:"Chaque soin sur la durée présent sur la cible réduit de 1 s la recharge de Prompte guérison"},
  {id:16058,s:"ring",o:1,g:"quest",rl:52,q:3,ic:"inv_jewelry_ring_19",n:"Fordring's Seal",src:"Quête "+Q(5944,"En rêves")+", fin de la chaîne de Tirion Fordring (Maleterres).",st:{heal:37,int:6,sta:5}},
  {id:272407,s:"ring",o:1,g:"rep",rl:60,q:3,ic:"inv_jewelry_ring_60",n:"Bague de Lumière bénie",src:"75 Tarnished Undermine Real. Niveau 60.",st:{heal:31,spi:8,sta:10}},
@@ -724,17 +769,20 @@ const ITEMS = [
  {id:272439,s:"trinket",o:1,g:"rep",rl:60,q:3,ic:"inv_misc_enggizmos_36",n:"Champ de sérénité",src:"125 Tarnished Undermine Real. Niveau 60.",st:{heal:21},fx:"Utiliser : +72 Esprit pendant 15 s (6 min)"},
  {id:18470,s:"trinket",o:1,g:"dmw",q:3,ic:"inv_jewelry_talisman_10",n:"Royal Seal of Eldre'Thalas",src:"Livre "+Q(7506,"Le Rêve d'Emeraude…")+", tombé dans Hache-Tripes : rends-le à l'Ancien Shen'dralar (bibliothèque de Hache-Tripes Ouest).",st:{heal:22},fx:"+16 Esprit dans les forêts et les prairies"},
  {id:272438,s:"trinket",g:"rep",rl:60,q:3,ic:"inv_misc_blizzcon09_graphicscard",n:"Analyseur de faiblesse",src:"125 Tarnished Undermine Real. Un seul bibelot de Terremine équipé à la fois.",st:{heal:18},fx:"Utiliser : +5 % de critique pendant 20 s ou jusqu'au prochain critique (6 min)"},
- {id:18371,s:"trinket",g:"dmw",rl:56,q:3,ic:"inv_battery_02",n:"Mindtap Talisman",src:"Hache-Tripes Ouest : Magister Kalendris.",st:{mp5:6},fx:"Utiliser : 1 250 mana en 10 s, mais −60 Intelligence pendant 2 min (7 min)"}
+ {id:18371,s:"trinket",g:"dmw",rl:56,q:3,ic:"inv_battery_02",n:"Mindtap Talisman",src:"Hache-Tripes Ouest : Magister Kalendris.",st:{mp5:6},fx:"Utiliser : 1 250 mana en 10 s, mais −60 Intelligence pendant 2 min (7 min)"},
+ {id:11832,s:"trinket",g:"brd",rl:53,q:3,ic:"inv_jewelry_amulet_07",n:"Burst of Knowledge",src:"Profondeurs de Rochenoire : ambassadeur Cinglefouet (23 %). Choix de DoubleZug.",st:{mp5:8},fx:"Utiliser : tes sorts coûtent 150 mana de moins pendant 10 s (6 min)"}
 ];
 const NOTES = {
   head:"Ton métier te donne la meilleure pièce : la Couronne vivante.",
-  shoulder:"Les Cœur-Farouche (T0.5) s'obtiennent en améliorant les Coeur-sauvage (T0). Tout est dans le Guide, volet « Le Cœur-Farouche ».",
+  shoulder:"Trois pièces du Cœur-sauvage (T0) portées ensemble donnent +18 aux soins : DoubleZug garde les épaules, les mains et les pieds. Les Cœur-Farouche (T0.5) s'obtiennent en améliorant ces pièces : tout est dans le Guide, volet « Le T0.5 ».",
   chest:"Les robes sont en tissu : dans Forever, porter un autre type d'armure ne coûte rien.",
   weapon:"Deux possibilités : la dague avec une main gauche, ou le bâton seul. Le bâton prend la place de la main gauche sur ta fiche.",
   ring:"Deux bagues : touche + sur deux d'entre elles.",
   trinket:"Deux bijoux : touche + sur deux d'entre eux. Champ de sérénité et Analyseur de faiblesse ne se portent pas ensemble.",
   offhand:"Exalté à Alterac prend du temps : la Rose de Penelope fait très bien la transition.",
-  relic:"Les deux idoles raccourcissent Prompte guérison."
+  relic:"Le Champignon mystique renforce ton Esprit, donc ta régénération et Floraison. Les deux idoles raccourcissent Prompte guérison.",
+  neck:"Deux écoles : Method privilégie les soins (Ramstein), DoubleZug l'Esprit (Cainwyn). Les deux se défendent.",
+  waist:"La Sash of Mercy donne le plus de soins. La Corde de conservateur, plus simple à obtenir, mise sur l'Esprit."
 };
 const GROUPS = [
  ["job","Tes métiers","","Ce que tu fabriques toi-même"],
@@ -752,10 +800,10 @@ const GROUPS = [
  ["rep","Réputation et monnaie","","Alterac, Goulet des Chanteguerres et la monnaie Tarnished Undermine Real"]
 ];
 const GNOTES = {
- rep:"La Tarnished Undermine Real tombe des boss des donjons de fin de jeu (dès le niveau 55), une fois par jour pour chaque boss. Scholomance et Stratholme écarlate en rapportent le plus (environ 11 par heure). Elle se dépense chez Pix Xizzix, à Baie-du-Butin (28, 76). Ici, il en faut 375 pour tout prendre : Bague 75, Champ 125, Drapé 75, Idole 50, Analyseur 125. On ne peut pas en porter plus de 165 : dépense au fur et à mesure.",
+ rep:"La Tarnished Undermine Real tombe des boss des donjons de fin de jeu (dès le niveau 55), une fois par jour pour chaque boss. Scholomance et Stratholme écarlate en rapportent le plus (environ 11 par heure). Elle se dépense chez Pix Xizzix, à Baie-du-Butin (28, 76). Ici : Bague 75, Champ 125, Drapé 75, Idole 50, Corde 100 et Analyseur 125, soit 550 en tout (425 sans l'Analyseur). On ne peut pas en porter plus de 165 : dépense au fur et à mesure.",
  strat:"Côté écarlate (entrée principale) : The Unforgiven et Dathrohan. Côté mort-vivant : Ramstein et le Baron, qui donne à lui seul les robes, le pantalon de dévot et le Kilt du Coeur-sauvage.",
  lbrs:"Gizrul, Omokk, Urok, Mother Smolderweb et le seigneur-mage : cinq objets en un seul donjon.",
- t05:"Les pièces sont liées à la chaîne : suis le volet « Le Cœur-Farouche » du Guide.",
+ t05:"Les pièces sont liées à la chaîne : suis le volet « Le T0.5 » du Guide.",
  job:"Sans le patron, tu peux aussi les acheter : elles sont liées quand équipées."
 };
 const KEYS = [
@@ -870,9 +918,17 @@ function save(){ store.set("dr-fiche", fiche); renderList(); renderDoll(); }
 const BEST_HEAL = ITEMS.filter(x => x.o).reduce((a, x) => a + (x.st.heal || 0), 0);
 function totals(){
   const t = {heal:0,int:0,spi:0,sta:0,str:0,agi:0,crit:0,hit:0,mp5:0,arm:0}, fx = [];
-  let five = 0;
-  for (const k in fiche){ const it = BYID[fiche[k]]; for (const s in it.st) t[s] += it.st[s]; if (it.fx && it.s !== "weapon") fx.push(`<b>${esc(it.n)}</b> : ${it.fx}`); if (it.g === "t05") five++; }
-  if (five >= 2) fx.push(`<b>Cœur-Farouche (${five} pièces)</b> : l'ensemble a des bonus à plusieurs paliers. Leur détail s'affiche sur la fiche Wowhead de chaque pièce.`);
+  let five = 0, zero = 0;
+  for (const k in fiche){ const it = BYID[fiche[k]]; for (const s in it.st) t[s] += it.st[s]; if (it.fx && it.s !== "weapon") fx.push(`<b>${esc(it.n)}</b> : ${it.fx}`); if (it.g === "t05") five++; if (it.t0) zero++; }
+  if (zero >= 3){ t.heal += 18; fx.push(`<b>Cœur-sauvage (${zero} pièces)</b> : +18 aux soins, déjà compté.`); }
+  else if (zero === 2) fx.push(`<b>Cœur-sauvage (2 pièces)</b> : encore une pièce pour +18 aux soins.`);
+  if (five >= 3) t.mp5 += 8;
+  if (five >= 6) t.heal += 23;
+  if (five >= 2){
+    const got5 = [five >= 3 ? "+8 mana toutes les 5 s" : "", five >= 4 ? "parfois 200 mana rendus quand tu lances un sort" : "", five >= 6 ? "+23 aux soins" : ""].filter(Boolean);
+    const next5 = five < 3 ? "encore une pièce pour +8 mana toutes les 5 s" : five < 4 ? "à 4 pièces, du mana rendu en lançant tes sorts" : five < 6 ? "à 6 pièces, +23 aux soins" : "";
+    fx.push(`<b>Cœur-Farouche (${five} pièces)</b> : ` + (got5.length ? got5.join(", ") + ", déjà compté" : "") + (got5.length && next5 ? ". Ensuite, " : "") + next5 + ".");
+  }
   return {t, fx};
 }
 function dollSlot([k, label]){
@@ -990,7 +1046,9 @@ const SPECS = [
  {id:"ngrg", n:"Spé 1 · NGRG", pts:"21 / 0 / 30", who:"MMARKERS (Talents Forever)", note:"Pour monter, farmer et soigner les donjons. Grâce de la nature et Rétablissement amélioré font de Rétablissement ton sort principal.",
   p:{bal:{cst:4,ge:5,lu:3,le:2,mj:2,al:2,sp:1,es:1,gn:1}, res:{cf:5,na:5,re:3,dn:3,fl:1,ra:3,pg:1,rn:1,ev:3,rb:5}, fer:{}}},
  {id:"heal", n:"Spé 2 · Full heal", pts:"16 / 0 / 35", who:"DoubleZug (Mobalytics, variante Insect Swarm)", note:"Pour les raids et les donjons difficiles : Croissance sauvage, Don de la Nature complet, et Essaim d'insectes pour affaiblir le boss.",
-  p:{bal:{ge:5,lu:3,mj:2,al:2,sa:2,sp:1,es:1}, res:{nf:5,cf:2,na:5,re:3,dn:5,fl:1,ra:3,pg:1,rn:1,ev:3,rb:5,cs:1}, fer:{}}}
+  p:{bal:{ge:5,lu:3,mj:2,al:2,sa:2,sp:1,es:1}, res:{nf:5,cf:2,na:5,re:3,dn:5,fl:1,ra:3,pg:1,rn:1,ev:3,rb:5,cs:1}, fer:{}}},
+ {id:"raid", n:"Spé 3 · Raid", pts:"11 / 0 / 40", who:"DoubleZug (vidéo « Restoration Druid – An Abridged Guide »)", note:"Pour les raids, surtout quand tu découvres les boss : tout ce qui soigne en Restauration, Focalisation de la nature au complet contre les interruptions, et Splendeur de la nature. Pas d'Essaim d'insectes : prends la spé 2 si personne d'autre ne le met sur le boss. Les 2 points de Tranquillité de l'esprit sont libres.",
+  p:{bal:{ge:5,lu:1,mj:2,al:2,sp:1}, res:{nf:5,cf:5,na:5,re:3,dn:5,fl:1,te:2,ra:3,pg:1,rn:1,ev:3,rb:5,cs:1}, fer:{}}}
 ];
 let spec = store.get("dr-spec", "ngrg");
 // une branche courbe comme une liane, avec deux petites feuilles
