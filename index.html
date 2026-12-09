@@ -131,7 +131,12 @@ details.leaf[open]>summary::after{transform:rotate(-135deg)}
 .fr{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #ffffff12}
 .fr img{width:30px;height:30px;border-radius:5px}
 .fr .nm2{flex:1;min-width:0;font-size:14.5px;line-height:1.25}
-.fr .nm2 span{display:block;font-size:12.5px;color:var(--rain)}
+.fr .nm2>span:not(.tag){display:block;font-size:12.5px;color:var(--rain)}
+.fr .tag{display:inline-block;font-size:11.5px;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:1px;line-height:17px}
+.fr.done .tag{opacity:.6}
+@keyframes inL{from{transform:translateX(28px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes inR{from{transform:translateX(-28px);opacity:.3}to{transform:none;opacity:1}}
+.slide-l{animation:inL .22s ease-out}.slide-r{animation:inR .22s ease-out}
 .fr label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mist2);cursor:pointer}
 .fr input{width:22px;height:22px;accent-color:var(--volt)}
 .fr.done .nm2 a{text-decoration:line-through;opacity:.6}
@@ -308,7 +313,7 @@ body:not([data-v="guide"]) .sub,body:not([data-v="guide"]) .bolt{display:none}
   <!-- ===================== ÉQUIPEMENT ===================== -->
   <section class="view" id="v-gear" aria-label="Équipement">
     <h2>Équipement pré-raid</h2>
-    <p class="mut small">Le meilleur équipement avant les raids, selon Method. Touche <b>+</b> pour l'ajouter à ta fiche, et un nom pour voir sa fiche Wowhead.</p>
+    <p class="mut small">Le meilleur équipement avant les raids, selon Method. Touche <b>+</b> pour l'ajouter à ta fiche, et un nom pour voir sa fiche Wowhead. Glisse à gauche ou à droite pour changer de menu.</p>
     <div class="prog" id="prog"></div>
     <div class="seg" role="tablist">
       <button role="tab" id="seg-list" aria-selected="true">Pré-BiS</button>
@@ -782,6 +787,7 @@ function chips(it){
 }
 const SLOTN = Object.fromEntries(SLOTS);
 
+const tagOf = it => it.o ? `<span class="tag o">Optimal</span>` : it.h2 ? `<span class="tag o2">Option deux mains</span>` : it.t0 ? `<span class="tag t0">T0 à améliorer</span>` : `<span class="tag a">Alternative</span>`;
 function renderFarm(){
   let h = `<p class="mut small">Où aller chercher chaque objet. Coche ce que tu as déjà : la liste Pré-BiS le montrera aussi.</p>`;
   h += `<details class="keys"><summary style="cursor:pointer;list-style:none"><h3 style="display:inline">Clés à obtenir</h3> <span class="small mut">· toucher pour ouvrir</span></summary>` + KEYS.map(k => `<div class="k"><b>${k[0]}</b>${k[1]}</div>`).join("") + `</details>`;
@@ -792,7 +798,7 @@ function renderFarm(){
     const badge = !min ? "" : LV < min ? `<span class="when">au niveau ${min}</span>` : LV <= max ? `<span class="now">à ton niveau</span>` : "";
     h += `<div class="farm${min && LV < min ? " far" : ""}"><h3><span>${name}${badge}</span><small>${lv?"Niv. "+lv+" · ":""}${n}/${list.length}</small></h3>${where?`<div class="where">${where}</div>`:""}`;
     for (const it of list){
-      h += `<div class="fr${got[it.id]?" done":""}"><img src="${IC(it.ic)}" alt="" loading="lazy"><div class="nm2">${I(it.id, esc(it.n), it.q)}<span>${SLOTN[it.s]}${it.o?" · optimal":it.t0?" · T0 à améliorer":""}${it.rl?" · niv. "+it.rl:""}</span></div>
+      h += `<div class="fr${got[it.id]?" done":""}"><img src="${IC(it.ic)}" alt="" loading="lazy"><div class="nm2">${I(it.id, esc(it.n), it.q)}${tagOf(it)}<span>${SLOTN[it.s]}${it.rl?" · niv. "+it.rl:""}</span></div>
         <label><input type="checkbox" data-got="${it.id}"${got[it.id]?" checked":""}>Obtenu</label></div>`;
     }
     if (GNOTES[g]) h += `<div class="note" style="margin-bottom:0">${GNOTES[g]}</div>`;
@@ -818,7 +824,7 @@ function renderList(){
     h += `<div class="slot" id="slot-${s}"><h3>${label}</h3>`;
     for (const it of list){
       const on = !!slotOf(it.id);
-      const tag = it.o ? `<span class="tag o">Optimal</span>` : it.h2 ? `<span class="tag o2">Option deux mains</span>` : it.t0 ? `<span class="tag t0">T0 à améliorer</span>` : `<span class="tag a">Alternative</span>`;
+      const tag = tagOf(it);
       h += `<div class="it${it.o?" best":""}"><img class="ico q${it.q}" src="${IC(it.ic)}" alt="" loading="lazy">
         <div class="bd"><div class="nm">${I(it.id, esc(it.n), it.q)}${tag}</div>
         <div class="src">${it.src}</div>${chips(it)}</div>
@@ -1027,7 +1033,7 @@ function treeHTML(key, pts){
 function renderTalents(){
   const S = SPECS.find(s => s.id === spec) || SPECS[0];
   let h = `<div class="seg" role="tablist" style="position:static;box-shadow:none">` + SPECS.map(s => `<button role="tab" data-spec="${s.id}" aria-selected="${s.id === S.id}">${s.n}</button>`).join("") + `</div>`;
-  h += `<h2 style="margin-top:6px">Talents · ${S.pts}</h2><p class="mut small">${S.note} Build de ${S.who}. Touche un talent pour lire ce qu'il fait.</p>`;
+  h += `<h2 style="margin-top:6px">Talents · ${S.pts}</h2><p class="mut small">${S.note} Build de ${S.who}. Touche un talent pour lire ce qu'il fait, glisse pour changer de spé.</p>`;
   for (const key of ["res","bal","fer"]){
     const {sum, html, list} = treeHTML(key, S.p[key]);
     h += sum >= 10
@@ -1250,6 +1256,34 @@ document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("cl
 $("#seg-list").addEventListener("click", () => seg("list"));
 $("#seg-doll").addEventListener("click", () => seg("doll"));
 $("#seg-farm").addEventListener("click", () => seg("farm"));
+
+/* ---------- glisser pour changer de menu ---------- */
+function swipe(el, step){
+  let x0 = null, y0 = 0, t0 = 0;
+  el.addEventListener("touchstart", e => {
+    if (e.touches.length !== 1 || e.target.closest(".macro, .sheet, input, select")) { x0 = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+  }, {passive:true});
+  el.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - t0 > 700) return;
+    step(dx < 0 ? 1 : -1);
+  }, {passive:true});
+}
+function slideIn(el, dir){ el.classList.remove("slide-l", "slide-r"); void el.offsetWidth; el.classList.add(dir > 0 ? "slide-l" : "slide-r"); }
+function keepSegInView(sel){ const bar = $(sel); if (!bar) return; const top = bar.getBoundingClientRect().top + window.scrollY - 8; if (window.scrollY > top) window.scrollTo(0, top); }
+const SEGS = ["list","farm","doll"];
+swipe($("#v-gear"), d => {
+  const cur = SEGS.findIndex(k => $("#seg-"+k).getAttribute("aria-selected") === "true"), nx = cur + d;
+  if (nx < 0 || nx >= SEGS.length) return;
+  seg(SEGS[nx]); slideIn($("#g-"+SEGS[nx]), d); keepSegInView("#v-gear .seg");
+});
+swipe($("#v-tal"), d => {
+  const cur = SPECS.findIndex(s => s.id === spec), nx = cur + d;
+  if (nx < 0 || nx >= SPECS.length) return;
+  spec = SPECS[nx].id; store.set("dr-spec", spec); renderTalents(); slideIn($("#trees"), d); keepSegInView("#trees .seg");
+});
 
 $("#installagain").addEventListener("click", showInstall);
 renderMe(); renderGuide(); renderLv(); renderList(); renderFarm(); renderDoll(); renderTalents();
